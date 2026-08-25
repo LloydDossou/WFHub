@@ -898,18 +898,81 @@ async fn fetch_market_orders(item_slug: String) -> Result<String, String> {
 
 #[tauri::command]
 async fn fetch_market_top(slug: String, rank: Option<u32>) -> Result<String, String> {
-    let url = match rank {
-        Some(r) => format!("https://api.warframe.market/v2/orders/item/{}/top?rank={}", slug, r),
-        None    => format!("https://api.warframe.market/v2/orders/item/{}/top", slug),
-    };
+    // O endpoint `/v2/orders/item/{slug}/top` é travado em 5 ordens por lado
+    // (ignora ?limit). Para exibir mais, busca a lista completa de ordens e
+    // deriva as TOP_N mais baratas (sell asc / buy desc) filtrando visiveis,
+    // online e rank (quando informado). Resposta no mesmo shape do /top.
+    const TOP_N: usize = 10;
+
+    let url = format!("https://api.warframe.market/v2/orders/item/{slug}");
     let response = http_client()
         .get(&url)
         .header("Accept", "application/json")
+        .header("Platform", "pc")
+        .header("Language", "en")
         .send()
         .await
         .map_err(|e| e.to_string())?;
 
-    response.text().await.map_err(|e| e.to_string())
+    let text = response.text().await.map_err(|e| e.to_string())?;
+
+    let orders: Vec<serde_json::Value> = serde_json::from_str::<serde_json::Value>(&text)
+        .ok()
+        .and_then(|v| v.get("data").cloned())
+        .and_then(|d| d.as_array().cloned())
+        .unwrap_or_default();
+
+    // Item inexistente/sem ordens: devolve a resposta original para o frontend
+    // detectar `data.error` e mostrar "Item not found".
+    if orders.is_empty() {
+        return Ok(text);
+    }
+
+    let is_online = |o: &serde_json::Value| -> bool {
+        matches!(
+            o.pointer("/user/status").and_then(|v| v.as_str()),
+            Some("ingame" | "online")
+        )
+    };
+
+    let matches_rank = |o: &serde_json::Value| -> bool {
+        match rank {
+            Some(r) => match o.get("rank").and_then(|v| v.as_u64()) {
+                // Item não-rankável (prime part, blueprint, etc.) não tem o
+                // campo `rank` — o /top ignora o param nesse caso.
+                None => true,
+                Some(order_rank) => order_rank == r as u64,
+            },
+            None => true,
+        }
+    };
+
+    let matches = |o: &serde_json::Value, order_type: &str| -> bool {
+        o.get("visible").and_then(|v| v.as_bool()).unwrap_or(false)
+            && o.get("type").and_then(|v| v.as_str()) == Some(order_type)
+            && matches_rank(o)
+            && is_online(o)
+    };
+
+    let price = |o: &serde_json::Value| o.get("platinum").and_then(|v| v.as_u64()).unwrap_or(u64::MAX);
+
+    let mut sell: Vec<serde_json::Value> = orders
+        .iter()
+        .filter(|o| matches(o, "sell"))
+        .cloned()
+        .collect();
+    let mut buy: Vec<serde_json::Value> = orders
+        .iter()
+        .filter(|o| matches(o, "buy"))
+        .cloned()
+        .collect();
+
+    sell.sort_by_key(&price);
+    buy.sort_by_key(|o| std::cmp::Reverse(price(o)));
+    sell.truncate(TOP_N);
+    buy.truncate(TOP_N);
+
+    Ok(serde_json::json!({ "data": { "sell": sell, "buy": buy } }).to_string())
 }
 
 #[tauri::command]
@@ -1154,7 +1217,10 @@ fn test_overlay(app: tauri::AppHandle) {
 #[tauri::command]
 fn test_trade_overlay(app: tauri::AppHandle) {
     let payload = TradeSuccessPayload {
-        items: vec!["Baruuk Prime Neuroptics Blueprint".to_string()],
+        items: vec![TradeItem {
+            name: "Baruuk Prime Neuroptics Blueprint".to_string(),
+            quantity: 1,
+        }],
         buyer: "Bizuaxd".to_string(),
         platinum: 25,
     };
@@ -1165,10 +1231,10 @@ fn test_trade_overlay(app: tauri::AppHandle) {
 fn test_trade_overlay_set(app: tauri::AppHandle) {
     let payload = TradeSuccessPayload {
         items: vec![
-            "Baruuk Prime Neuroptics Blueprint".to_string(),
-            "Baruuk Prime Chassis Blueprint".to_string(),
-            "Baruuk Prime Systems Blueprint".to_string(),
-            "Baruuk Prime Blueprint".to_string(),
+            TradeItem { name: "Baruuk Prime Neuroptics Blueprint".to_string(), quantity: 1 },
+            TradeItem { name: "Baruuk Prime Chassis Blueprint".to_string(), quantity: 1 },
+            TradeItem { name: "Baruuk Prime Systems Blueprint".to_string(), quantity: 1 },
+            TradeItem { name: "Baruuk Prime Blueprint".to_string(), quantity: 1 },
         ],
         buyer: "Bizuaxd".to_string(),
         platinum: 70,
@@ -4244,8 +4310,28 @@ async fn resolve_item_name(item_id: &str) -> Option<(String, String)> {
     }
 }
 
+// Remove sufixos de raridade/rank que o EE.log anexa ao nome de mods
+// (ex.: "Ubri-Kaneph (RARE RANK 5)" → "Ubri-Kaneph"), para o match contra o
+// nome do warframe.market ser exato em vez de fuzzy.
+fn normalize_mod_name(name: &str) -> String {
+    let trimmed = name.trim();
+    if let Some(open) = trimmed.rfind(" (") {
+        if trimmed.ends_with(')') {
+            let inside = &trimmed[open + 2..trimmed.len() - 1];
+            let parts: Vec<&str> = inside.split_whitespace().collect();
+            if parts.len() == 3
+                && parts[1].eq_ignore_ascii_case("rank")
+                && parts[2].parse::<u32>().is_ok()
+            {
+                return trimmed[..open].to_string();
+            }
+        }
+    }
+    trimmed.to_string()
+}
+
 #[tauri::command]
-async fn wfmarket_confirm_trade(item_name: String) -> Result<String, String> {
+async fn wfmarket_confirm_trade(item_name: String, quantity: u32) -> Result<String, String> {
     let auth = read_wfmarket_auth_file();
     if auth.jwt.is_empty() {
         return Err("Not logged in to warframe.market".to_string());
@@ -4277,7 +4363,7 @@ async fn wfmarket_confirm_trade(item_name: String) -> Result<String, String> {
         .iter()
         .collect();
 
-    let item_lower = item_name.to_lowercase();
+    let item_lower = normalize_mod_name(&item_name).to_lowercase();
     let item_slug = item_lower.replace(' ', "_");
 
     log_to_file(&format!("[wfmarket] {} ordens, buscando '{}'", orders_list.len(), item_name));
@@ -4318,8 +4404,8 @@ async fn wfmarket_confirm_trade(item_name: String) -> Result<String, String> {
 
         if score > best_score {
             if let Some(id) = order.get("id").and_then(|v| v.as_str()) {
-                if let Some(quantity) = order.get("quantity").and_then(|v| v.as_u64()) {
-                    matching_order = Some((id.to_string(), quantity as u32));
+                if let Some(order_quantity) = order.get("quantity").and_then(|v| v.as_u64()) {
+                    matching_order = Some((id.to_string(), order_quantity as u32));
                     best_score = score;
                     log_to_file(&format!(
                         "[wfmarket] match: '{}' (slug={}) score={} id={}",
@@ -4330,11 +4416,18 @@ async fn wfmarket_confirm_trade(item_name: String) -> Result<String, String> {
         }
     }
 
-    let (order_id, quantity) = matching_order
+    let (order_id, order_quantity) = matching_order
         .ok_or_else(|| format!("Nenhuma ordem ativa para '{}'", item_name))?;
 
-    log_to_file(&format!("[wfmarket] fechando {} (qty={})", order_id, quantity));
-    wfmarket_close_order(order_id, quantity).await
+    // Marca apenas a quantidade vendida como vendida; se a ordem tiver mais
+    // unidades sobrando, ela permanece ativa com a quantidade restante.
+    let sold_qty = quantity.clamp(1, order_quantity);
+
+    log_to_file(&format!(
+        "[wfmarket] marcando {} como vendido (qty={} de {})",
+        order_id, sold_qty, order_quantity
+    ));
+    wfmarket_close_order(order_id, sold_qty).await
 }
 
 #[tauri::command]
@@ -4878,9 +4971,44 @@ fn analyze_build_image(app: tauri::AppHandle, image_path: String) -> Result<Stri
     Ok(stdout.trim().to_string())
 }
 
+// Detecta a palavra "prime" isolada (nao parte de outra palavra como "primary").
+fn has_prime(name: &str) -> bool {
+    name.split(|c: char| !c.is_ascii_alphanumeric())
+        .any(|w| w.eq_ignore_ascii_case("prime"))
+}
+
+// Match de nome de drop contra a query. Alem de conter a query, evita que o
+// variante Prime contamine a busca de um item normal: se a query nao menciona
+// "prime", drops que contenham "prime" sao ignorados.
+fn drop_matches(item_name: &str, query_lower: &str) -> bool {
+    let item_lower = item_name.to_lowercase();
+    item_lower.contains(query_lower)
+        && (query_lower.contains("prime") || !has_prime(&item_lower))
+}
+
 #[tauri::command]
 fn search_farm_data(query: String) -> Result<String, String> {
-    let query_lower = query.to_lowercase();
+    // Para itens "X Set", expande para os componentes (ex.: "Soma Prime Set" →
+    // Blueprint/Barrel/Receiver/Stock) e busca cada um, pois drop tables so
+    // conhecem as partes individuais (relics, missoes, bounties).
+    let queries = expand_farm_query(&query);
+    let mut results: Vec<serde_json::Value> = Vec::new();
+    for q in &queries {
+        results.extend(search_farm_data_impl(&q.to_lowercase())?);
+    }
+
+    results.sort_by(|a, b| {
+        let chance_a = a["chance"].as_f64().unwrap_or(0.0);
+        let chance_b = b["chance"].as_f64().unwrap_or(0.0);
+        chance_b
+            .partial_cmp(&chance_a)
+            .unwrap_or(std::cmp::Ordering::Equal)
+    });
+
+    serde_json::to_string(&results).map_err(|e| e.to_string())
+}
+
+fn search_farm_data_impl(query_lower: &str) -> Result<Vec<serde_json::Value>, String> {
     let mut results: Vec<serde_json::Value> = Vec::new();
 
     let mod_locations = read_json_cached("modLocations.json", &MOD_LOCATIONS_CACHE)?;
@@ -4888,7 +5016,7 @@ fn search_farm_data(query: String) -> Result<String, String> {
     if let Some(locs) = mod_locations["modLocations"].as_array() {
         for loc in locs {
             let name = loc["modName"].as_str().unwrap_or("");
-            if name.to_lowercase().contains(&query_lower) {
+            if drop_matches(name, query_lower) {
                 if let Some(enemies) = loc["enemies"].as_array() {
                     for enemy in enemies {
                         let drop_table_chance = enemy["enemyModDropChance"].as_f64().unwrap_or(100.0);
@@ -4945,7 +5073,7 @@ fn search_farm_data(query: String) -> Result<String, String> {
                             if let Some(rewards) = rewards.as_array() {
                                 for reward in rewards {
                                     let item = reward["itemName"].as_str().unwrap_or("");
-                                    if item.to_lowercase().contains(&query_lower) {
+                                    if drop_matches(item, query_lower) {
                                         results.push(serde_json::json!({
                                             "source": "mission",
                                             "itemName": item,
@@ -4961,7 +5089,7 @@ fn search_farm_data(query: String) -> Result<String, String> {
                     } else if let Some(rewards) = info["rewards"].as_array() {
                         for reward in rewards {
                             let item = reward["itemName"].as_str().unwrap_or("");
-                            if item.to_lowercase().contains(&query_lower) {
+                            if drop_matches(item, query_lower) {
                                 results.push(serde_json::json!({
                                     "source": "mission",
                                     "itemName": item,
@@ -4993,7 +5121,7 @@ fn search_farm_data(query: String) -> Result<String, String> {
                         if let Some(rewards) = rewards.as_array() {
                             for reward in rewards {
                                 let item = reward["itemName"].as_str().unwrap_or("");
-                                if item.to_lowercase().contains(&query_lower) {
+                                if drop_matches(item, query_lower) {
                                     results.push(serde_json::json!({
                                         "source": "bounty",
                                         "itemName": item,
@@ -5022,7 +5150,7 @@ fn search_farm_data(query: String) -> Result<String, String> {
             if let Some(items) = group["rewards"].as_array() {
                 for item in items {
                     let name = item["itemName"].as_str().unwrap_or("");
-                    if name.to_lowercase().contains(&query_lower) {
+                    if drop_matches(name, query_lower) {
                         results.push(serde_json::json!({
                             "source": "special",
                             "itemName": name,
@@ -5046,7 +5174,7 @@ fn search_farm_data(query: String) -> Result<String, String> {
             if let Some(rewards) = relic["rewards"].as_array() {
                 for reward in rewards {
                     let item = reward["itemName"].as_str().unwrap_or("");
-                    if item.to_lowercase().contains(&query_lower) {
+                    if drop_matches(item, query_lower) {
                         let tier = relic["tier"].as_str().unwrap_or("");
                         let name = relic["relicName"].as_str().unwrap_or("");
                         results.push(serde_json::json!({
@@ -5063,15 +5191,76 @@ fn search_farm_data(query: String) -> Result<String, String> {
         }
     }
 
-    results.sort_by(|a, b| {
-        let chance_a = a["chance"].as_f64().unwrap_or(0.0);
-        let chance_b = b["chance"].as_f64().unwrap_or(0.0);
-        chance_b
-            .partial_cmp(&chance_a)
-            .unwrap_or(std::cmp::Ordering::Equal)
-    });
+    Ok(results)
+}
 
-    serde_json::to_string(&results).map_err(|e| e.to_string())
+// Dado "X Set", deriva a lista de nomes a buscar. Usa items_list.json para
+// resolver os componentes (slugs com prefixo do set, exceto o proprio set).
+// Sem componentes, cai para o item base (ex.: "Broken War Set" → "Broken War").
+fn expand_farm_query(query: &str) -> Vec<String> {
+    let trimmed = query.trim();
+    if !trimmed.to_lowercase().ends_with(" set") {
+        return vec![trimmed.to_string()];
+    }
+
+    let items: Vec<serde_json::Value> = read_text_cached("items_list.json", &ITEMS_LIST_CACHE)
+        .ok()
+        .and_then(|raw| serde_json::from_str::<serde_json::Value>(&raw).ok())
+        .and_then(|v| v.as_array().cloned())
+        .unwrap_or_default();
+
+    // Exclui mods da lista de candidatos a componente (ex.: "Velox Conclusion"
+    // comeca com "Velox " mas e um mod, nao uma peca do set).
+    let mod_names: std::collections::HashSet<String> = read_text_cached("mods_all.json", &MODS_ALL_CACHE)
+        .ok()
+        .and_then(|raw| serde_json::from_str::<serde_json::Value>(&raw).ok())
+        .and_then(|v| v.as_array().cloned())
+        .unwrap_or_default()
+        .into_iter()
+        .filter_map(|n| n.as_str().map(|s| s.to_lowercase()))
+        .collect();
+
+    let Some(set) = items.iter().find(|i| {
+        i.get("name")
+            .and_then(|n| n.as_str())
+            .map(|n| n.to_lowercase() == trimmed.to_lowercase())
+            .unwrap_or(false)
+    }) else {
+        return vec![trimmed.to_string()];
+    };
+
+    // Familia do set = nome sem o " Set" (ex.: "Velox" ou "Velox Prime"). Os
+    // componentes devem comecar pela familia E manter a mesma variante: um set
+    // normal ("Velox Set") nao inclui pecas "Velox Prime ..." e vice-versa.
+    let base_family = trimmed[..trimmed.len().saturating_sub(4)].trim().to_lowercase();
+    let family_is_prime = has_prime(&base_family);
+
+    let components: Vec<String> = items
+        .iter()
+        .filter(|i| {
+            let name = i.get("name").and_then(|n| n.as_str()).unwrap_or("");
+            let name_lower = name.to_lowercase();
+            let is_set_itself = name_lower == trimmed.to_lowercase();
+            if is_set_itself || name.ends_with(" Set") || mod_names.contains(&name_lower) {
+                return false;
+            }
+            name_lower.starts_with(&base_family)
+                && name_lower[base_family.len()..].starts_with(' ')
+                && has_prime(&name_lower) == family_is_prime
+        })
+        .filter_map(|i| i.get("name").and_then(|n| n.as_str()).map(|s| s.to_string()))
+        .collect();
+
+    if components.is_empty() {
+        let base_name = trimmed[..trimmed.len().saturating_sub(4)].trim();
+        if base_name.is_empty() {
+            vec![trimmed.to_string()]
+        } else {
+            vec![base_name.to_string()]
+        }
+    } else {
+        components
+    }
 }
 
 
@@ -5083,10 +5272,77 @@ fn open_ee_log_at_end(log_path: &std::path::Path) -> Option<BufReader<fs::File>>
 }
 
 #[derive(Serialize, Clone)]
+struct TradeItem {
+    name: String,
+    quantity: u32,
+}
+
+#[derive(Serialize, Clone)]
 struct TradeSuccessPayload {
-    items: Vec<String>,
+    items: Vec<TradeItem>,
     buyer: String,
     platinum: u32,
+}
+
+fn parse_trade_item(raw: &str) -> TradeItem {
+    let mut s = raw.trim();
+    if let Some(stripped) = s.strip_prefix('"') {
+        s = stripped;
+    }
+    if let Some(stripped) = s.strip_suffix('"') {
+        s = stripped;
+    }
+    s = s.trim();
+
+    let mut quantity = 1u32;
+
+    // "Nx Name" / "N x Name" (prefixed count)
+    let bytes = s.as_bytes();
+    let mut i = 0;
+    while i < bytes.len() && bytes[i].is_ascii_digit() {
+        i += 1;
+    }
+    if i > 0 {
+        if let Ok(qty) = s[..i].parse::<u32>() {
+            let rest_trimmed = s[i..].trim_start();
+            let rest = rest_trimmed
+                .strip_prefix('x')
+                .or_else(|| rest_trimmed.strip_prefix('X'))
+                .map(str::trim_start)
+                .unwrap_or("");
+            if !rest.is_empty() {
+                quantity = qty;
+                s = rest;
+            }
+        }
+    } else {
+        // "Name x N" / "Name (N)" (suffixed count)
+        let trimmed = s.trim_end();
+        if let Some(rest) = trimmed.strip_suffix(')') {
+            if let Some(open) = rest.rfind('(') {
+                if let Ok(qty) = rest[open + 1..].trim().parse::<u32>() {
+                    let name = rest[..open].trim_end();
+                    if !name.is_empty() {
+                        quantity = qty;
+                        s = name;
+                    }
+                }
+            }
+        } else if let Some(idx) = trimmed.rfind('x') {
+            if let Ok(qty) = trimmed[idx + 1..].trim().parse::<u32>() {
+                let name = trimmed[..idx].trim_end();
+                if !name.is_empty() {
+                    quantity = qty;
+                    s = name;
+                }
+            }
+        }
+    }
+
+    TradeItem {
+        name: s.trim().to_string(),
+        quantity: quantity.max(1),
+    }
 }
 
 fn parse_trade_from_buffer(buf: &[String]) -> Option<TradeSuccessPayload> {
@@ -5128,7 +5384,7 @@ fn parse_trade_from_buffer(buf: &[String]) -> Option<TradeSuccessPayload> {
         }
 
         if !line.is_empty() && !line.starts_with("title=") {
-            items.push(line.to_string());
+            items.push(parse_trade_item(line));
         }
     }
 

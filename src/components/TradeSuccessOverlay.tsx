@@ -2,28 +2,34 @@ import { useEffect, useRef, useState } from "react";
 import { listen } from "@tauri-apps/api/event";
 import { invoke } from "@tauri-apps/api/core";
 
+interface TradeItem {
+  name: string;
+  quantity: number;
+}
+
 interface TradePayload {
-  items: string[];
+  items: TradeItem[];
   buyer: string;
   platinum: number;
 }
 
-function deduceSetName(items: string[]): string | null {
+function deduceSetName(items: TradeItem[]): string | null {
   if (items.length === 1) return null;
 
   for (const part of items) {
+    const name = part.name;
     const suffixes = [" Neuroptics Blueprint", " Chassis Blueprint", " Systems Blueprint", " Harness Blueprint", " Carapace Blueprint"];
     for (const suffix of suffixes) {
-      if (part.endsWith(suffix)) {
-        const base = part.slice(0, -suffix.length).trim();
-        if (items.some((p) => p.includes(base) && p !== part)) {
+      if (name.endsWith(suffix)) {
+        const base = name.slice(0, -suffix.length).trim();
+        if (items.some((p) => p.name.includes(base) && p.name !== name)) {
           return `${base} Set`;
         }
       }
     }
   }
 
-  const firstBP = items[0].replace(" Blueprint", "");
+  const firstBP = items[0].name.replace(" Blueprint", "");
   const warframeSuffixes = [" Neuroptics", " Chassis", " Systems", " Harness", " Carapace"];
   let base = firstBP;
   for (const s of warframeSuffixes) {
@@ -32,11 +38,24 @@ function deduceSetName(items: string[]): string | null {
       break;
     }
   }
-  if (base !== firstBP && items.every((p) => p.includes(base))) {
+  if (base !== firstBP && items.every((p) => p.name.includes(base))) {
     return `${base} Set`;
   }
 
-  return items.join(", ");
+  return null;
+}
+
+// O EE.log lista cada unidade de um item como linha separada (ex.: 2 mods iguais
+// aparecem como duas linhas "Ubri-Kaneph (RARE RANK 5)"). Junta entradas com o
+// mesmo nome somando a quantidade, para que N cópias do mesmo item não sejam
+// confundidas com um set.
+function aggregateItems(items: TradeItem[]): TradeItem[] {
+  const byName = new Map<string, number>();
+  for (const item of items) {
+    const qty = Math.max(1, item.quantity || 1);
+    byName.set(item.name, (byName.get(item.name) || 0) + qty);
+  }
+  return Array.from(byName, ([name, quantity]) => ({ name, quantity }));
 }
 
 export default function TradeSuccessOverlay() {
@@ -71,13 +90,16 @@ export default function TradeSuccessOverlay() {
     setIsProcessing(true);
     setResult(null);
     try {
-      const isSet = payload.items.length > 1;
-      const itemName = isSet ? deduceSetName(payload.items)! : payload.items[0];
-      await invoke("wfmarket_confirm_trade", { itemName });
+      const aggregated = aggregateItems(payload.items);
+      const setName = deduceSetName(aggregated);
+      const isSet = setName !== null;
+      const itemName = isSet ? setName! : aggregated[0].name;
+      const quantity = aggregated[0].quantity || 1;
+      await invoke("wfmarket_confirm_trade", { itemName, quantity });
       setResult("success");
       setTimeout(() => setPayload(null), 2000);
     } catch (error) {
-      console.error("Erro ao fechar ordem:", error);
+      console.error("Erro ao registrar venda:", error);
       setResult("error");
     } finally {
       setIsProcessing(false);
@@ -94,8 +116,15 @@ export default function TradeSuccessOverlay() {
 
   if (!payload) return null;
 
-  const isSet = payload.items.length > 1;
-  const itemLabel = isSet ? deduceSetName(payload.items)! : payload.items[0];
+  const aggregated = aggregateItems(payload.items);
+  const setName = deduceSetName(aggregated);
+  const isSet = setName !== null;
+  const soldQty = aggregated[0].quantity || 1;
+  const itemLabel = isSet
+    ? setName!
+    : soldQty > 1
+      ? `${soldQty}x ${aggregated[0].name}`
+      : aggregated[0].name;
 
   return (
     <div className="w-full h-full flex items-end justify-end p-3 pointer-events-none">
@@ -121,15 +150,20 @@ export default function TradeSuccessOverlay() {
             <details className="text-[10px] text-zinc-500 shrink-0">
               <summary className="cursor-pointer hover:text-zinc-300">{payload.items.length} itens</summary>
               <ul className="mt-0.5 space-y-0.5">
-                {payload.items.map((item, i) => (
-                  <li key={i} className="truncate max-w-[180px]">{item}</li>
+                {aggregated.map((item, i) => (
+                  <li key={i} className="truncate max-w-[180px]">
+                    {item.quantity > 1 ? `${item.quantity}x ` : ""}
+                    {item.name}
+                  </li>
                 ))}
               </ul>
             </details>
           )}
 
           {result === "success" && (
-            <span className="text-green-400 text-xs font-medium">Ordem fechada!</span>
+            <span className="text-green-400 text-xs font-medium">
+              {soldQty > 1 ? `Venda registrada (${soldQty})!` : "Venda registrada!"}
+            </span>
           )}
           {result === "error" && (
             <span className="text-red-400 text-xs">Erro. Veja My Orders.</span>
@@ -149,7 +183,7 @@ export default function TradeSuccessOverlay() {
                 disabled={isProcessing}
                 className="px-3 py-1.5 rounded-lg bg-green-600 hover:bg-green-500 text-white text-xs font-medium transition-colors disabled:opacity-50 flex items-center gap-1"
               >
-                {isProcessing ? "..." : `Fechar ordem${isSet ? " do set" : ""}`}
+                {isProcessing ? "..." : `Marcar vendido${isSet ? " (set)" : ""}`}
               </button>
             )}
           </div>

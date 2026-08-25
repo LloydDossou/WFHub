@@ -22,6 +22,12 @@ function groupResults(results: FarmResult[]) {
     };
 }
 
+// A wiki nao tem pagina para "X Set" — a pagina e o item base (ex.: "Soma
+// Prime Set" → wiki.warframe.com/w/Soma_Prime).
+function wikiItemName(name: string): string {
+    return name.trim().replace(/\s+Set$/i, "");
+}
+
 interface Props {
     autoSearch?: string | null;
     onAutoSearchDone?: () => void;
@@ -99,6 +105,20 @@ export default function FarmAdvisorPage({autoSearch, onAutoSearchDone}: Props) {
     }, []);
 
     const grouped = useMemo(() => groupResults(results), [results]);
+
+    // Quando o item buscado e um set, agrupa os drops por parte (itemName) para
+    // separar as origens de farm de cada componente.
+    const isSetSearch = searchedName.trim().endsWith(" Set");
+    const parts = useMemo(() => {
+        if (!isSetSearch) return null;
+        const byPart = new Map<string, FarmResult[]>();
+        for (const r of results) {
+            const list = byPart.get(r.itemName) ?? [];
+            list.push(r);
+            byPart.set(r.itemName, list);
+        }
+        return Array.from(byPart.entries());
+    }, [results, isSetSearch]);
 
     async function search(overrideName?: string) {
         const matched = findFuzzyMatches(searchableItems, query, 1)[0];
@@ -202,7 +222,7 @@ export default function FarmAdvisorPage({autoSearch, onAutoSearchDone}: Props) {
                     Search for
                     <span className="font-semibold text-slate-100">{searchedName}</span>
                     <button
-                        onClick={() => open(wikiUrl(searchedName))}
+                        onClick={() => open(wikiUrl(wikiItemName(searchedName)))}
                         className="text-slate-500 transition-colors hover:text-primary-400"
                         title="View on wiki"
                     >
@@ -222,13 +242,37 @@ export default function FarmAdvisorPage({autoSearch, onAutoSearchDone}: Props) {
             )}
 
             {totalResults > 0 && (
-                <div className="space-y-6 pb-6">
-                    <FarmResults source="enemy" entries={grouped.enemy} showHeader showMissionNodes variant="grid" />
-                    <FarmResults source="mission" entries={grouped.mission} showHeader variant="grid" />
-                    <FarmResults source="bounty" entries={grouped.bounty} showHeader variant="grid" />
-                    <FarmResults source="relic" entries={grouped.relic} showHeader variant="grid" />
-                    <FarmResults source="special" entries={grouped.special} showHeader variant="grid" />
-                </div>
+                isSetSearch && parts ? (
+                    <div className="space-y-8 pb-6">
+                        {parts.map(([partName, partEntries]) => {
+                            const pg = groupResults(partEntries);
+                            return (
+                                <div key={partName} className="space-y-3">
+                                    <h2 className="flex items-center gap-2 text-sm font-black uppercase tracking-widest text-slate-200">
+                                        <span className="h-2 w-2 rounded-full bg-green-400" />
+                                        {partName}
+                                        <span className="font-mono text-[10px] font-bold text-slate-500">({partEntries.length})</span>
+                                    </h2>
+                                    <div className="space-y-3">
+                                        <FarmResults source="enemy" entries={pg.enemy} showHeader showMissionNodes variant="grid" />
+                                        <FarmResults source="mission" entries={pg.mission} showHeader variant="grid" />
+                                        <FarmResults source="bounty" entries={pg.bounty} showHeader variant="grid" />
+                                        <FarmResults source="relic" entries={pg.relic} showHeader variant="grid" />
+                                        <FarmResults source="special" entries={pg.special} showHeader variant="grid" />
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                ) : (
+                    <div className="space-y-6 pb-6">
+                        <FarmResults source="enemy" entries={grouped.enemy} showHeader showMissionNodes variant="grid" />
+                        <FarmResults source="mission" entries={grouped.mission} showHeader variant="grid" />
+                        <FarmResults source="bounty" entries={grouped.bounty} showHeader variant="grid" />
+                        <FarmResults source="relic" entries={grouped.relic} showHeader variant="grid" />
+                        <FarmResults source="special" entries={grouped.special} showHeader variant="grid" />
+                    </div>
+                )
             )}
 
             {!loading && searchedName && totalResults === 0 && !error && (

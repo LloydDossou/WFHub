@@ -32,7 +32,7 @@ const NAV_ITEMS = [
   { to: "/farm", icon: Sprout, label: "Farm Advisor", color: "text-green-400" },
   { to: "/build-tracker", icon: FolderOpen, label: "Builds", color: "text-amber-400" },
   { to: "/inventory", icon: Package, label: "Inventory", color: "text-indigo-400" },
-  { to: "/riven", icon: Swords, label: "Riven", color: "text-rose-400" },
+  { to: "/riven", icon: Swords, label: "Riven Analyzer", color: "text-rose-400" },
 ];
 
 function AppContent() {
