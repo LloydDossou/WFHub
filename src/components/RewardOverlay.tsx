@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useRef } from "react";
 import { listen } from "@tauri-apps/api/event";
 import { invoke } from "@tauri-apps/api/core";
 
@@ -11,6 +11,49 @@ interface RewardItem {
 interface RewardPayload {
   timestamp: string;
   items: RewardItem[];
+}
+
+interface MarketOrder {
+  platinum: number;
+}
+
+interface MarketTopResponse {
+  data?: {
+    sell?: MarketOrder[];
+  };
+}
+
+type LiveQuote =
+  | { status: "pending" }
+  | { status: "live"; platinum: number }
+  | { status: "fallback" };
+
+const OVERLAY_PRICE_WAIT_MS = 700;
+
+function toMarketSlug(name: string): string {
+  return name
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_|_$/g, "");
+}
+
+function medianPrice(orders: MarketOrder[]): number | null {
+  const prices = orders
+    .map((order) => order.platinum)
+    .filter((price) => Number.isFinite(price) && price > 0)
+    .sort((a, b) => a - b)
+    .slice(0, 5);
+  if (prices.length === 0) return null;
+
+  const middle = Math.floor(prices.length / 2);
+  return prices.length % 2 === 1
+    ? prices[middle]
+    : (prices[middle - 1] + prices[middle]) / 2;
+}
+
+function wait(ms: number): Promise<void> {
+  return new Promise((resolve) => window.setTimeout(resolve, ms));
 }
 
 function getSetName(partName: string): string {
@@ -67,6 +110,8 @@ export default function RewardOverlay() {
   const [pricesMap, setPricesMap] = useState<Map<string, number>>(new Map());
   const [ducatMap, setDucatMap] = useState<Map<string, number>>(new Map());
   const [selectedItem, setSelectedItem] = useState<string | null>(null);
+  const [liveQuotes, setLiveQuotes] = useState<Map<string, LiveQuote>>(new Map());
+  const requestId = useRef(0);
 
   useEffect(() => {
     Promise.all([
@@ -78,8 +123,8 @@ export default function RewardOverlay() {
       .then(([partsRaw, invRaw, pricesRaw, ducatRaw]) => {
         setPrimeParts(JSON.parse(partsRaw));
         setOwnedParts(new Set(JSON.parse(invRaw).prime_parts ?? []));
-        const arr: { name: string; custom_avg: string }[] = JSON.parse(pricesRaw);
-        setPricesMap(new Map(arr.map((p) => [p.name, parseFloat(p.custom_avg)])));
+        const prices: { name: string; custom_avg: string }[] = JSON.parse(pricesRaw);
+        setPricesMap(new Map(prices.map((price) => [price.name, parseFloat(price.custom_avg)])));
         const ducatObj: Record<string, number> = JSON.parse(ducatRaw);
         setDucatMap(new Map(Object.entries(ducatObj)));
       })
@@ -87,12 +132,65 @@ export default function RewardOverlay() {
   }, []);
 
   useEffect(() => {
-    const unlisten = listen<RewardPayload>("reward-detected", (event) => {
-      setPayload(event.payload);
+    const unlisten = listen<RewardPayload>("reward-detected", async (event) => {
+      const currentRequestId = ++requestId.current;
+      const setNames = event.payload.items
+        .map((item) => getSetName(item.name))
+        .filter((name): name is string => name.length > 0);
+      const quoteNames = [...new Set([...event.payload.items.map((item) => item.name), ...setNames])];
+      const pendingQuotes = new Map<string, LiveQuote>(
+        quoteNames.map((name) => [name, { status: "pending" }]),
+      );
       setSelectedItem(null);
+      setLiveQuotes(pendingQuotes);
+
+      // The overlay stays mounted between fissures, so reload ownership here
+      // instead of keeping the inventory snapshot from app startup.
+      const inventoryRefresh = invoke<string>("read_inventory")
+        .then((raw) => {
+          if (requestId.current === currentRequestId) {
+            setOwnedParts(new Set(JSON.parse(raw).prime_parts ?? []));
+          }
+        })
+        .catch(() => {});
+
+      const requests = quoteNames.map(async (name) => {
+        try {
+          const raw = await invoke<string>("fetch_market_top", {
+            slug: toMarketSlug(name),
+            rank: null,
+          });
+          const response: MarketTopResponse = JSON.parse(raw);
+          const platinum = medianPrice(response.data?.sell ?? []);
+          if (requestId.current !== currentRequestId) return;
+
+          setLiveQuotes((quotes) => {
+            const next = new Map(quotes);
+            next.set(name, platinum === null ? { status: "fallback" } : { status: "live", platinum });
+            return next;
+          });
+        } catch {
+          if (requestId.current !== currentRequestId) return;
+          setLiveQuotes((quotes) => {
+            const next = new Map(quotes);
+            next.set(name, { status: "fallback" });
+            return next;
+          });
+        }
+      });
+
+      await Promise.race([
+        Promise.allSettled([...requests, inventoryRefresh]),
+        wait(OVERLAY_PRICE_WAIT_MS),
+      ]);
+      if (requestId.current !== currentRequestId) return;
+      setPayload(event.payload);
       setVisible(true);
     });
-    const unlistenHide = listen("hide-overlay", () => setVisible(false));
+    const unlistenHide = listen("hide-overlay", () => {
+      requestId.current += 1;
+      setVisible(false);
+    });
     return () => {
       unlisten.then((f) => f());
       unlistenHide.then((f) => f());
@@ -111,6 +209,28 @@ export default function RewardOverlay() {
     }
     return map;
   }, [primeParts]);
+
+  const bestItemName = useMemo(() => {
+    if (!payload) return null;
+    return payload.items.reduce<string | null>((best, item) => {
+      const quote = liveQuotes.get(item.name);
+      const price = quote?.status === "live"
+        ? quote.platinum
+        : quote?.status === "fallback"
+        ? item.platinum
+        : 0;
+      if (price <= 0) return best;
+      if (best === null) return item.name;
+      const bestQuote = liveQuotes.get(best);
+      const bestItem = payload.items.find((candidate) => candidate.name === best)!;
+      const bestPrice = bestQuote?.status === "live"
+        ? bestQuote.platinum
+        : bestQuote?.status === "fallback"
+        ? bestItem.platinum
+        : 0;
+      return price > bestPrice ? item.name : best;
+    }, null);
+  }, [liveQuotes, payload]);
 
   async function handlePick(name: string) {
     if (selectedItem !== null) return;
@@ -133,9 +253,27 @@ export default function RewardOverlay() {
         const baseName = setName.replace(" Set", "");
         const allSetParts = setName ? (setPartsMap.get(setName) ?? []) : [];
         const setParts = dedupeSetParts(allSetParts, baseName);
-        const setPrice = setName ? (pricesMap.get(setName) ?? 0) : 0;
         const ducatValue = ducatMap.get(item.name) ?? 0;
-        const hasValue = item.platinum > 0;
+        const quote = liveQuotes.get(item.name) ?? { status: "pending" };
+        const platinum = quote.status === "live"
+          ? quote.platinum
+          : quote.status === "fallback"
+          ? item.platinum
+          : 0;
+        const hasValue = platinum > 0;
+        const isBest = bestItemName === item.name;
+        const priceLabel = quote.status === "fallback" ? "Average" : "";
+        const setQuote = liveQuotes.get(setName) ?? { status: "pending" };
+        const setPlatinum = setQuote.status === "live"
+          ? setQuote.platinum
+          : setQuote.status === "fallback"
+          ? (pricesMap.get(setName) ?? 0)
+          : 0;
+        const setPriceLabel = setQuote.status === "live"
+          ? ""
+          : setQuote.status === "pending"
+          ? ""
+          : "Set average";
 
         return (
           <button
@@ -147,7 +285,7 @@ export default function RewardOverlay() {
               "backdrop-blur-md border shadow-2xl transition-all duration-200",
               isPicked
                 ? "bg-green-900/80 border-green-500/60 ring-2 ring-green-400"
-                : item.is_best
+                : isBest
                 ? "bg-zinc-950/85 border-primary-500 border-2 hover:bg-zinc-800/80"
                 : "bg-zinc-950/85 border-zinc-700/50 hover:bg-zinc-800/80",
               dimmed ? "opacity-40" : "",
@@ -156,7 +294,7 @@ export default function RewardOverlay() {
               .join(" ")}
           >
             {/* Best / Picked badge */}
-            {item.is_best && !isPicked && (
+            {isBest && !isPicked && (
               <span className="absolute top-2 right-2 text-[10px] font-bold text-primary-300 bg-primary-900/60 px-1.5 py-0.5 rounded-full">
                 ★ Best
               </span>
@@ -178,19 +316,27 @@ export default function RewardOverlay() {
             </p>
 
             {/* Platinum + Ducats — large, centered */}
-            <div className="flex items-center justify-center gap-6 mt-3 shrink-0">
-              <span
-                className={[
-                  "flex items-center gap-1.5 text-2xl font-bold",
-                  isPicked ? "text-green-300" : "text-yellow-400",
-                ].join(" ")}
-              >
-                {hasValue ? Math.round(item.platinum) : "—"}
-                <img src="/icons/PlatinumLarge.webp" alt="p" className="w-5 h-5 object-contain" />
-              </span>
-              <span className="flex items-center gap-1.5 text-2xl font-bold text-amber-400">
-                {ducatValue > 0 ? ducatValue : "—"}
-                <img src="/icons/OrokinDucats.png" alt="d" className="w-5 h-5 object-contain" />
+            <div className="mt-3 flex min-h-12 flex-col items-center justify-start shrink-0">
+              <div className="flex items-center justify-center gap-6">
+                <span
+                  className={[
+                    "flex items-center gap-1.5 text-2xl font-bold",
+                    isPicked ? "text-green-300" : "text-yellow-400",
+                  ].join(" ")}
+                >
+                  {hasValue ? Math.round(platinum) : "—"}
+                  <img src="/icons/PlatinumLarge.webp" alt="p" className="w-5 h-5 object-contain" />
+                </span>
+                <span className="flex items-center gap-1.5 text-2xl font-bold text-amber-400">
+                  {ducatValue > 0 ? ducatValue : "—"}
+                  <img src="/icons/OrokinDucats.png" alt="d" className="w-5 h-5 object-contain" />
+                </span>
+              </div>
+              <span className={[
+                "mt-0.5 min-h-[10px] text-[8px] font-mono",
+                quote.status === "live" ? "text-emerald-400" : "text-zinc-500",
+              ].join(" ")}>
+                {priceLabel}
               </span>
             </div>
 
@@ -226,20 +372,21 @@ export default function RewardOverlay() {
               })}
             </div>
 
-            {/* Set total price */}
-            <div className="pt-1.5 mt-2 border-t border-zinc-700/40 shrink-0">
-              <span className="flex items-center gap-1 text-xs text-zinc-400">
-                Set:{" "}
-                {setPrice > 0 ? (
-                  <>
-                    <span className="text-zinc-300 font-medium">{Math.round(setPrice)}</span>
-                    <img src="/icons/PlatinumLarge.webp" alt="p" className="w-3.5 h-3.5 object-contain" />
-                  </>
-                ) : (
-                  <span className="text-zinc-300 font-medium">—</span>
-                )}
-              </span>
-            </div>
+            {setName && (
+              <div className="mt-2 border-t border-zinc-700/40 pt-1.5 shrink-0 text-center">
+                <span className="flex items-center justify-center gap-1 text-xs text-zinc-400">
+                  <span className="max-w-[9.5rem] truncate font-medium text-zinc-300">{setName}</span>
+                  {setPlatinum > 0 ? Math.round(setPlatinum) : "—"}
+                  <img src="/icons/PlatinumLarge.webp" alt="p" className="h-3.5 w-3.5 object-contain" />
+                  <span className={[
+                    "min-h-[10px] font-mono text-[8px]",
+                    setQuote.status === "live" ? "text-emerald-400" : "text-zinc-500",
+                  ].join(" ")}>
+                    {setPriceLabel}
+                  </span>
+                </span>
+              </div>
+            )}
           </button>
         );
       })}
