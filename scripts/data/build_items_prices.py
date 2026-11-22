@@ -15,7 +15,7 @@ import sys
 import time
 from datetime import datetime, timezone
 
-import requests
+import urllib.request
 
 API_BASE = "https://api.warframe.market/v2"
 RATE_LIMIT_S = 0.55  # ~1.8 req/s (safe margin)
@@ -24,11 +24,6 @@ DATA_DIR = os.environ.get(
     "WFHUB_DATA_DIR",
     os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "data")),
 )
-TMP_DIR = "/tmp"
-
-session = requests.Session()
-session.headers.update({"Accept": "application/json", "User-Agent": "WFHub/1.0"})
-session.timeout = 15
 
 
 def log(msg: str) -> None:
@@ -45,14 +40,14 @@ def fetch_market_top(slug: str, retries: int = 3) -> tuple:
     url = f"{API_BASE}/orders/item/{slug}/top"
     for attempt in range(retries):
         try:
-            resp = session.get(url)
-            if resp.status_code == 200:
-                data = resp.json().get("data", {})
-                buy = data.get("buy", [{}])[0].get("platinum") if data.get("buy") else None
-                sell = data.get("sell", [{}])[0].get("platinum") if data.get("sell") else None
-                return (buy, sell)
-            err = resp.text[:200] if resp.text else "unknown"
-            log(f"  ⚠ HTTP {resp.status_code}: {err}")
+            request = urllib.request.Request(
+                url, headers={"Accept": "application/json", "User-Agent": "WFHub/1.0"}
+            )
+            with urllib.request.urlopen(request, timeout=15) as response:
+                data = json.load(response).get("data", {})
+            buy = data.get("buy", [{}])[0].get("platinum") if data.get("buy") else None
+            sell = data.get("sell", [{}])[0].get("platinum") if data.get("sell") else None
+            return (buy, sell)
         except Exception as e:
             if attempt < retries - 1:
                 log(f"  ⚠ retry {attempt + 1}/{retries}: {e}")
@@ -153,7 +148,7 @@ def main():
 
     # ── Write atomically ──
     log(f"\nWriting {len(items_prices)} entries to items_prices.json...")
-    tmp_path = os.path.join(TMP_DIR, ".items_prices.json.tmp")
+    tmp_path = os.path.join(DATA_DIR, ".items_prices.json.tmp")
     with open(tmp_path, "w") as f:
         json.dump(items_prices, f, indent=2, ensure_ascii=False)
     os.replace(tmp_path, existing_path)

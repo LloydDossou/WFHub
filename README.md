@@ -235,10 +235,62 @@ tail -f /tmp/wfhub_debug.log
 ./scripts/prepare_python.sh
 
 # build and bundle .app + .dmg
-source ~/.cargo/env && npm run tauri build
+source ~/.cargo/env && npm run package:mac
 ```
 
-Output goes to `target/release/bundle/macos/WFHub.app` and `target/release/bundle/dmg/WFHub_0.1.0_aarch64.dmg`. The bundle ships the datasets (`data/`), all scripts, `update.sh`, and a self-contained CPython with pyobjc/numpy/Pillow, so end users only need macOS and the screen-recording/accessibility permissions — no Node, Rust, or Python install required.
+Output goes to `target/release/bundle/macos/WFHub.app` and `target/release/bundle/dmg/WFHub_0.2.1_aarch64.dmg`. The bundle ships the datasets (`data/`), all scripts, `update.sh`, and a self-contained CPython with pyobjc/numpy/Pillow, so end users only need macOS and the screen-recording/accessibility permissions — no Node, Rust, or Python install required.
+
+## Distribution status and verification
+
+The current package supports **Apple Silicon (arm64) only**. Intel and universal
+builds need a matching Python runtime and native Python wheels; changing only the
+Rust target is insufficient. `npm run package:mac` checks the bundled runtime,
+OCR imports and required JSON resources before building `.app` and `.dmg`.
+
+Dataset updates use the bundled Python standard library and macOS `curl`.
+Users do not need Homebrew, `jq`, `requests`, Node or Rust. Release builds always
+use packaged scripts/Python and writable Application Support data, even when the
+original source checkout still exists. OCR reads updated prices and inventory
+reference files from that writable directory.
+
+After cloning, prepare Python and datasets as above. Also generate riven rules:
+
+```bash
+python/bin/python3 scripts/data/build_riven_weapon_rules.py
+python/bin/python3 -B -m unittest discover -s tests -v
+npm run package:mac
+```
+
+### Signing and notarization
+
+A local build without an Apple certificate is a test package, not a notarized
+public release. For normal Gatekeeper installation, use a Developer ID
+Application certificate and Apple notarization credentials. Never commit
+certificates, passwords or API keys. Follow the
+[Tauri macOS signing guide](https://v2.tauri.app/distribute/sign/macos/), including
+signing embedded executable code (the Python interpreter, libraries and native
+extensions). Validate the final signed artifact before publishing:
+
+```bash
+codesign --verify --deep --strict --verbose=2 target/release/bundle/macos/WFHub.app
+spctl --assess --type execute --verbose=2 target/release/bundle/macos/WFHub.app
+xcrun stapler validate target/release/bundle/macos/WFHub.app
+```
+
+### Test on a clean Mac before publishing
+
+1. Download the DMG through a browser, drag the app to Applications and launch it
+   without the source checkout or development tools installed.
+2. Confirm the menu-bar icon appears; closing the window should keep it running.
+3. Grant Screen Recording and Accessibility permissions in System Settings;
+   relaunch if macOS requests it. Verify the configured/detected `EE.log` path.
+4. Test reward OCR/overlay, inventory scanning, build OCR and dataset updates.
+5. Restart and confirm settings, inventory and builds persist under
+   `~/Library/Application Support/com.wfhub.app/data`.
+6. Confirm a fresh account starts without another user's settings, inventory,
+   builds or market credentials. Verify Gatekeeper and notarization checks above.
+
+The preflight and automated tests do not replace this manual installation test.
 
 ## Credits
 

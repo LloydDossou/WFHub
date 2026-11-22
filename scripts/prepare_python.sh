@@ -6,6 +6,11 @@
 # Re-run whenever you bump PY_VERSION/PY_RELEASE or need to refresh the packages.
 set -euo pipefail
 
+if [ "$(uname -s)" != "Darwin" ] || [ "$(uname -m)" != "arm64" ]; then
+    echo "error: this package currently supports Apple Silicon Macs only" >&2
+    exit 1
+fi
+
 DIR="$(cd "$(dirname "$0")/.." && pwd)"
 DEST="$DIR/python"
 

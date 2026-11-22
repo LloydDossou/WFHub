@@ -208,6 +208,7 @@ pub fn start_inventory_scan(
         }
 
         let mut ocr_cmd = Command::new(python_binary(&app));
+        ocr_cmd.env("WFHUB_DATA_DIR", crate::data_dir());
         ocr_cmd.arg(&ocr_script)
             .arg("--batch")
             .arg(frame_idx.to_string())

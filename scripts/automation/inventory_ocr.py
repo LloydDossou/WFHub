@@ -125,7 +125,7 @@ def fuzzy_match(needle: str, reference: list[str]) -> Optional[str]:
 
 
 def load_reference(scan_type: str, project_root: str) -> list[str]:
-    data_root = os.path.join(project_root, "data")
+    data_root = os.environ.get("WFHUB_DATA_DIR", os.path.join(project_root, "data"))
     if scan_type == "mods":
         path = os.path.join(data_root, "mods_all.json")
         with open(path, encoding="utf-8") as f:

@@ -437,6 +437,7 @@ fn init_ocr_daemon(app: &tauri::AppHandle) {
     let mut child = match SyncCommand::new(python_binary(app))
         .arg(&script_path)
         .arg("--daemon")
+        .env("WFHUB_PRICES_PATH", data_path("prices.json"))
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
@@ -721,7 +722,7 @@ pub fn data_path(path: &str) -> PathBuf {
 // dev (repo) and in a bundled app (resources directory).
 pub fn resource_path(app: &tauri::AppHandle, relative: &str) -> PathBuf {
     let dev_path = project_root().join(relative);
-    if dev_path.exists() {
+    if cfg!(debug_assertions) && dev_path.exists() {
         return dev_path;
     }
 
@@ -740,7 +741,7 @@ pub fn resource_path(app: &tauri::AppHandle, relative: &str) -> PathBuf {
 // available without a manual install; fall back to the system /usr/bin/python3.
 pub fn python_binary(app: &tauri::AppHandle) -> PathBuf {
     let dev_path = project_root().join("python/bin/python3");
-    if dev_path.exists() {
+    if cfg!(debug_assertions) && dev_path.exists() {
         return dev_path;
     }
 
@@ -5613,7 +5614,7 @@ pub fn run() {
 
             // --- Resolve the writable data dir (repo data/ in dev, app-data in bundle) ---
             let dev_data = project_root().join("data");
-            if dev_data.exists() {
+            if cfg!(debug_assertions) && dev_data.exists() {
                 set_data_dir(dev_data);
             } else if let Ok(app_data) = app.path().app_data_dir() {
                 let data_dir = app_data.join("data");
