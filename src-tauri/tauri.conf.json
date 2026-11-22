@@ -1,6 +1,6 @@
 {
   "productName": "WFHub",
-  "version": "0.2.1",
+  "version": "0.2.3",
   "identifier": "com.wfhub.app",
   "build": {
     "beforeDevCommand": "npm run dev",

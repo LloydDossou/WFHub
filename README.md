@@ -238,7 +238,7 @@ tail -f /tmp/wfhub_debug.log
 source ~/.cargo/env && npm run package:mac
 ```
 
-Output goes to `target/release/bundle/macos/WFHub.app` and `target/release/bundle/dmg/WFHub_0.2.1_aarch64.dmg`. The bundle ships the datasets (`data/`), all scripts, `update.sh`, and a self-contained CPython with pyobjc/numpy/Pillow, so end users only need macOS and the screen-recording/accessibility permissions — no Node, Rust, or Python install required.
+Output goes to `target/release/bundle/macos/WFHub.app` and `target/release/bundle/dmg/WFHub_0.2.3_aarch64.dmg`. The bundle ships the datasets (`data/`), all scripts, `update.sh`, and a self-contained CPython with pyobjc/numpy/Pillow, so end users only need macOS and the screen-recording/accessibility permissions — no Node, Rust, or Python install required.
 
 ## Distribution status and verification
 
