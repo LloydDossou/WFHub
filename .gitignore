@@ -67,3 +67,16 @@ AGENTS.md
 # Env
 .env
 .env.local
+
+# Personal / runtime data (Mac fork additions)
+data/ee_log_pos.json
+data/mini_panel.json
+data/reward_debug/
+data/scan_debug/
+data/scan_debug.on
+data/trade_history.json
+data/ui_prefs.json
+data/wfm_item_ids.json
+data/wfm_presence.json
+backup-before-sell-update/
+publish.sh

@@ -19,6 +19,7 @@ interface Inventory {
     mods: string[];
     arcanes: string[];
     prime_parts: string[];
+    counts?: {prime_parts?: Record<string, number>};
     scanned_at?: string;
 }
 
@@ -346,6 +347,7 @@ export default function InventoryPage() {
     const [showArcaneFilterMenu, setShowArcaneFilterMenu] = useState(false);
     const arcaneFilterMenuRef = useRef<HTMLDivElement>(null);
 
+    const [setQty, setSetQty] = useState<Map<string, number>>(new Map());
     const [primeFilter, setPrimeFilter] = useState<PrimeFilter>("todos");
     const [primeTypeFilter, setPrimeTypeFilter] = useState<string | null>(null);
     const [primeVaultFilter, setPrimeVaultFilter] = useState<"all" | "vaulted" | "unvaulted">("all");
@@ -376,6 +378,7 @@ export default function InventoryPage() {
                 mods: parsed.mods ?? [],
                 arcanes: parsed.arcanes ?? [],
                 prime_parts: parsed.prime_parts ?? [],
+                counts: parsed.counts,
                 scanned_at: parsed.scanned_at,
             });
         } catch { /* file doesn't exist yet */ }
@@ -396,6 +399,14 @@ export default function InventoryPage() {
         invoke<string>("wfmarket_read_auth").then((raw) => setIsLoggedIn(!!JSON.parse(raw).jwt)).catch(() => {});
         invoke<string>("read_items_list").then((raw) => setAllItemSlugs(JSON.parse(raw))).catch(() => {});
         invoke<string>("read_prime_vault").then((raw) => setVaultData(JSON.parse(raw))).catch(() => {});
+        invoke<string>("read_set_components").then((raw) => {
+            try {
+                const sets = JSON.parse(raw) as Record<string, {parts: {name: string; qty: number}[]}> | null;
+                const m = new Map<string, number>();
+                for (const def of Object.values(sets ?? {})) for (const p of def.parts) m.set(p.name, p.qty || 1);
+                setSetQty(m);
+            } catch { /* ignore */ }
+        }).catch(() => {});
         invoke<string>("read_mod_ranks").then((raw) => {
             try { setModRanks(new Map(Object.entries(JSON.parse(raw) as Record<string, number>))); } catch { /* ignore */ }
         }).catch(() => {});
@@ -746,14 +757,28 @@ export default function InventoryPage() {
     }, [selectedPreviewName, activeTab, modRanks, selectedItemPrice]);
 
     // Prime tracker groups
+    // Owned counts (from the scan's count badges or manual edits) and how many of
+    // each part a set needs (set_components.json). A part only counts as "have"
+    // when you own enough of it for the set.
     const scannedSet = useMemo(() => new Set(inventory.prime_parts), [inventory.prime_parts]);
+    const rawOwned = useCallback((name: string): number => {
+        const c = inventory.counts?.prime_parts?.[name];
+        if (c !== undefined) return c;
+        return scannedSet.has(name) ? 1 : 0;
+    }, [inventory.counts, scannedSet]);
+    const hasPart = useCallback((part: string): boolean => {
+        // Warframe components are shown as "X Chassis" but traded as "X Chassis Blueprint".
+        const marketName = /\b(Chassis|Neuroptics|Systems|Harness|Wings)$/.test(part) ? `${part} Blueprint` : part;
+        const owned = Math.max(rawOwned(part), marketName !== part ? rawOwned(marketName) : 0);
+        return owned >= (setQty.get(marketName) ?? 1);
+    }, [rawOwned, setQty]);
     const groups = useMemo(() => buildGroups(allPrimeParts), [allPrimeParts]);
     const filteredGroups = useMemo(() => {
         const q = search.trim().toLowerCase();
         const filtered = groups.filter((item) => {
             if (q && !item.name.toLowerCase().includes(q)) return false;
             const display = getDisplayParts(item);
-            const have = display.filter((p) => scannedSet.has(p)).length;
+            const have = display.filter((p) => hasPart(p)).length;
             if (primeFilter === "completo") return have === display.length;
             if (primeFilter === "andamento") return have > 0 && have < display.length;
             const meta = vaultData[`${item.name} Set`] ?? vaultData[item.name];
@@ -775,11 +800,11 @@ export default function InventoryPage() {
             }
             return a.name.localeCompare(b.name);
         });
-    }, [groups, primeFilter, primeTypeFilter, primeVaultFilter, search, scannedSet, vaultData, primeOrderBy, itemsPrices]);
+    }, [groups, primeFilter, primeTypeFilter, primeVaultFilter, search, hasPart, vaultData, primeOrderBy, itemsPrices]);
 
     const totalItems = groups.length;
-    const completeItems = groups.filter((g) => { const d = getDisplayParts(g); return d.every((p) => scannedSet.has(p)); }).length;
-    const inProgressItems = groups.filter((g) => { const d = getDisplayParts(g); const h = d.filter((p) => scannedSet.has(p)).length; return h > 0 && h < d.length; }).length;
+    const completeItems = groups.filter((g) => { const d = getDisplayParts(g); return d.every((p) => hasPart(p)); }).length;
+    const inProgressItems = groups.filter((g) => { const d = getDisplayParts(g); const h = d.filter((p) => hasPart(p)).length; return h > 0 && h < d.length; }).length;
 
     const statusText = () => {
         if (phase === "capturing") return `Capturing frames... ${liveCount} screens`;
@@ -880,6 +905,13 @@ export default function InventoryPage() {
                             </div>
                             {allPrimeParts.length > 0 && (
                                 <div className="border-b border-[#1e1e2d]/50 bg-slate-950/30 px-5 py-2 flex flex-wrap items-center gap-2">
+                                    <button
+                                        onClick={() => navigate("/sell")}
+                                        className="mr-2 rounded-md border border-emerald-500/30 bg-emerald-950/40 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-900/40"
+                                        title="Sets, near-complete sets and loose parts with counts and bulk listing"
+                                    >
+                                        Sell primes
+                                    </button>
                                     <span className="text-[10px] font-mono font-bold text-slate-500 uppercase">Filter:</span>
                                     {(["todos", "andamento", "completo"] as PrimeFilter[]).map((f) => {
                                         const count = f === "todos" ? totalItems : f === "completo" ? completeItems : inProgressItems;
@@ -972,7 +1004,7 @@ export default function InventoryPage() {
                                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                                         {filteredGroups.map((item) => {
                                             const displayParts = getDisplayParts(item);
-                                            const have = displayParts.filter((p) => scannedSet.has(p)).length;
+                                            const have = displayParts.filter((p) => hasPart(p)).length;
                                             const total = displayParts.length;
                                             const complete = have === total;
                                             const isSetSelected = primeSellMode && primePanelSet?.name === item.name;
@@ -1013,7 +1045,7 @@ export default function InventoryPage() {
 
                                                     <div className="flex flex-wrap gap-2 pt-1">
                                                         {displayParts.map((part) => {
-                                                            const owned = scannedSet.has(part);
+                                                            const owned = hasPart(part);
                                                             const label = part.replace(`${item.name} `, "");
                                                             const isPartSelected = primeSellMode && primePanelPart === part;
                                                             const icon = getPartLocalIcon(part);
@@ -1407,7 +1439,7 @@ export default function InventoryPage() {
 
                             {primePanelSet && (() => {
                                 const displayParts = getDisplayParts(primePanelSet);
-                                const have = displayParts.filter((p) => scannedSet.has(p)).length;
+                                const have = displayParts.filter((p) => hasPart(p)).length;
                                 const total = displayParts.length;
                                 const complete = have === total;
                                 return (
@@ -1434,7 +1466,7 @@ export default function InventoryPage() {
                                         </div>
                                             <div className="space-y-1.5">
                                                 {displayParts.map((part) => {
-                                                    const owned = scannedSet.has(part);
+                                                    const owned = hasPart(part);
                                                     const label = part.replace(`${primePanelSet.name} `, "");
                                                     const pp = itemsPrices.get(part);
                                                     const partPrice = pp ? (pp.sell ?? pp.avg) : null;

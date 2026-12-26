@@ -11,6 +11,7 @@ interface TradePayload {
   items: TradeItem[];
   buyer: string;
   platinum: number;
+  record?: {id: string; removed: {name: string; before: number; after: number}[]} | null;
 }
 
 function deduceSetName(items: TradeItem[]): string | null {
@@ -60,24 +61,34 @@ function aggregateItems(items: TradeItem[]): TradeItem[] {
 
 export default function TradeSuccessOverlay() {
   const [payload, setPayload] = useState<TradePayload | null>(null);
-  const [isProcessing, setIsProcessing] = useState(false);
-  const [result, setResult] = useState<"success" | "error" | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [orderState, setOrderState] = useState<"idle" | "closed" | "error">("idle");
+  const [market, setMarket] = useState<{closed: string[]; not_listed: string[]; error: string | null} | null>(null);
+  const [undone, setUndone] = useState(false);
   const wasVisible = useRef(false);
 
   useEffect(() => {
     const unlisten = listen<TradePayload>("trade-success", (event) => {
       wasVisible.current = true;
       setPayload(event.payload);
-      setResult(null);
-      setIsProcessing(false);
+      setOrderState("idle");
+      setMarket(null);
+      setUndone(false);
+      setBusy(false);
+    });
+    // WFHub takes sold items off your warframe.market listings by itself.
+    const unMarket = listen<{closed: string[]; not_listed: string[]; error: string | null}>("market-synced", (e) => {
+      setMarket(e.payload);
+      if (e.payload.closed.length > 0) setOrderState("closed");
     });
     return () => {
       unlisten.then((f) => f());
+      unMarket.then((f) => f());
     };
   }, []);
 
-  // Quando o card some (Ignorar, OK após sucesso ou timeout), esconde a janela
-  // do overlay — senão ela continua transparente por cima do jogo capturando o mouse.
+  // Hide the transparent window when the card goes away, or it keeps
+  // catching mouse clicks over the game.
   useEffect(() => {
     if (payload === null && wasVisible.current) {
       wasVisible.current = false;
@@ -85,105 +96,83 @@ export default function TradeSuccessOverlay() {
     }
   }, [payload]);
 
-  const handleConfirm = async () => {
-    if (!payload) return;
-    setIsProcessing(true);
-    setResult(null);
-    try {
-      const aggregated = aggregateItems(payload.items);
-      const setName = deduceSetName(aggregated);
-      const isSet = setName !== null;
-      const itemName = isSet ? setName! : aggregated[0].name;
-      const quantity = aggregated[0].quantity || 1;
-      await invoke("wfmarket_confirm_trade", { itemName, quantity });
-      setResult("success");
-      setTimeout(() => setPayload(null), 2000);
-    } catch (error) {
-      console.error("Erro ao registrar venda:", error);
-      setResult("error");
-    } finally {
-      setIsProcessing(false);
-    }
-  };
-
-  const handleDismiss = () => setPayload(null);
-
   useEffect(() => {
     if (!payload) return;
-    const timeout = setTimeout(() => setPayload(null), 12000);
-    return () => clearTimeout(timeout);
+    const t = setTimeout(() => setPayload(null), 15000);
+    return () => clearTimeout(t);
   }, [payload]);
 
   if (!payload) return null;
 
   const aggregated = aggregateItems(payload.items);
   const setName = deduceSetName(aggregated);
-  const isSet = setName !== null;
-  const soldQty = aggregated[0].quantity || 1;
-  const itemLabel = isSet
-    ? setName!
-    : soldQty > 1
-      ? `${soldQty}x ${aggregated[0].name}`
-      : aggregated[0].name;
+  const qty = aggregated[0].quantity || 1;
+  const label = setName ?? (qty > 1 ? `${qty}× ${aggregated[0].name}` : aggregated[0].name);
+  const removed = payload.record?.removed ?? [];
+
+  async function closeOrder() {
+    if (!payload) return;
+    setBusy(true);
+    try {
+      await invoke("wfmarket_confirm_trade", { itemName: setName ?? aggregated[0].name, quantity: qty });
+      setOrderState("closed");
+      setTimeout(() => setPayload(null), 1500);
+    } catch {
+      setOrderState("error");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function undo() {
+    if (!payload?.record) return;
+    try {
+      await invoke("undo_trade", { id: payload.record.id });
+      setUndone(true);
+    } catch {
+      /* ignore */
+    }
+  }
 
   return (
-    <div className="w-full h-full flex items-end justify-end p-3 pointer-events-none">
-      <div className="pointer-events-auto bg-zinc-900/90 backdrop-blur-md border border-green-500/30 rounded-xl shadow-2xl px-4 py-3 w-full max-w-md animate-in fade-in duration-300">
-        {/* Top row: icon + title + plat + buyer */}
-        <div className="flex items-center gap-2 mb-2">
-          <div className="w-7 h-7 rounded-full bg-green-500/20 flex items-center justify-center shrink-0">
-            <span className="text-green-400 text-sm font-bold">$</span>
-          </div>
-          <span className="text-sm font-bold text-green-100 truncate">{itemLabel}</span>
-          <span className="ml-auto flex items-center gap-1 text-sm font-bold text-yellow-400 shrink-0">
+    <div className="pointer-events-none flex h-full w-full items-end justify-end p-3">
+      <div className="pointer-events-auto w-full max-w-md rounded-2xl bg-[#0b0b0f]/95 px-4 py-3 shadow-2xl ring-1 ring-emerald-400/30">
+        <div className="flex items-center gap-2">
+          <span className="truncate text-sm font-medium text-white">{label}</span>
+          <span className="ml-auto flex shrink-0 items-center gap-1 text-sm font-semibold text-emerald-400">
             +{payload.platinum}
-            <img src="/icons/PlatinumLarge.webp" alt="p" className="w-3.5 h-3.5 object-contain" />
-          </span>
-          <span className="text-xs text-zinc-500 shrink-0">
-            para <span className="text-zinc-300">{payload.buyer}</span>
+            <img src="/icons/PlatinumLarge.webp" alt="p" className="h-3.5 w-3.5 object-contain" />
           </span>
         </div>
-
-        {/* Bottom row: details + buttons */}
-        <div className="flex items-center gap-2">
-          {isSet && (
-            <details className="text-[10px] text-zinc-500 shrink-0">
-              <summary className="cursor-pointer hover:text-zinc-300">{payload.items.length} itens</summary>
-              <ul className="mt-0.5 space-y-0.5">
-                {aggregated.map((item, i) => (
-                  <li key={i} className="truncate max-w-[180px]">
-                    {item.quantity > 1 ? `${item.quantity}x ` : ""}
-                    {item.name}
-                  </li>
-                ))}
-              </ul>
-            </details>
-          )}
-
-          {result === "success" && (
-            <span className="text-green-400 text-xs font-medium">
-              {soldQty > 1 ? `Venda registrada (${soldQty})!` : "Venda registrada!"}
-            </span>
-          )}
-          {result === "error" && (
-            <span className="text-red-400 text-xs">Erro. Veja My Orders.</span>
-          )}
-
+        <p className="mt-0.5 text-[11px] text-slate-500">
+          to {payload.buyer}
+          {removed.length > 0 && !undone && <> · removed {removed.length} item{removed.length > 1 ? "s" : ""} from your inventory</>}
+          {undone && <> · put back in your inventory</>}
+        </p>
+        <div className="mt-2.5 flex items-center gap-2">
+          <span className="min-w-0 truncate text-[11px]" title={market?.closed.join(", ")}>
+            {market === null && orderState === "idle" && <span className="text-slate-500">Updating warframe.market...</span>}
+            {market !== null && market.closed.length > 0 && <span className="text-emerald-400">Market: {market.closed.join(", ")}</span>}
+            {market !== null && market.closed.length === 0 && !market.error && <span className="text-slate-500">Wasn't listed on warframe.market</span>}
+            {market?.error && <span className="text-rose-400">Market update failed: {market.error}</span>}
+            {orderState === "error" && <span className="text-rose-400">No matching order found</span>}
+          </span>
           <div className="ml-auto flex items-center gap-1.5">
-            <button
-              onClick={handleDismiss}
-              disabled={isProcessing}
-              className="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-medium transition-colors disabled:opacity-50"
-            >
-              {result === "success" ? "OK" : "Ignorar"}
+            {removed.length > 0 && !undone && (
+              <button onClick={undo} className="rounded-full px-2.5 py-1 text-[11px] text-slate-400 hover:text-white">
+                Undo
+              </button>
+            )}
+            <button onClick={() => setPayload(null)} className="rounded-full px-2.5 py-1 text-[11px] text-slate-400 hover:text-white">
+              Close
             </button>
-            {result !== "success" && (
+            {market?.error && orderState !== "closed" && (
               <button
-                onClick={handleConfirm}
-                disabled={isProcessing}
-                className="px-3 py-1.5 rounded-lg bg-green-600 hover:bg-green-500 text-white text-xs font-medium transition-colors disabled:opacity-50 flex items-center gap-1"
+                onClick={closeOrder}
+                disabled={busy}
+                className="rounded-full bg-emerald-500 px-3 py-1 text-[11px] font-semibold text-black hover:bg-emerald-400 disabled:opacity-50"
               >
-                {isProcessing ? "..." : `Marcar vendido${isSet ? " (set)" : ""}`}
+                {busy ? "..." : "Mark sold on market"}
               </button>
             )}
           </div>

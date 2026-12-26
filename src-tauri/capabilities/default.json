@@ -2,7 +2,11 @@
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
   "description": "Default capabilities for WFHub",
-  "windows": ["main", "overlay"],
+  "windows": [
+    "main",
+    "overlay",
+    "mini"
+  ],
   "permissions": [
     "core:default",
     "core:event:default",
@@ -13,6 +17,7 @@
     "shell:default",
     "global-shortcut:allow-register",
     "global-shortcut:allow-unregister",
-    "global-shortcut:allow-is-registered"
+    "global-shortcut:allow-is-registered",
+    "core:window:allow-start-dragging"
   ]
 }

@@ -1,5 +1,12 @@
 mod inventory;
 mod ocr;
+mod presence;
+mod hotkeys;
+mod market_sync;
+mod mini;
+mod prices;
+mod rewards;
+mod sell;
 mod theme;
 
 use tauri::AppHandle;
@@ -10,7 +17,6 @@ use std::{
     io::{BufRead, BufReader, BufWriter, Seek, SeekFrom, Write},
     path::{Component, Path, PathBuf},
     process::{Command as SyncCommand, Stdio},
-    str::FromStr,
     sync::{LazyLock, Mutex, OnceLock},
     thread,
     time::{Duration, Instant},
@@ -24,7 +30,7 @@ use tauri::{
     tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
     Emitter, Manager, WebviewWindow,
 };
-use tauri_plugin_global_shortcut::{GlobalShortcutExt, Shortcut, ShortcutState};
+use tauri_plugin_global_shortcut::ShortcutState;
 use xcap::Window as CaptureWindow;
 
 static EXITING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
@@ -564,9 +570,10 @@ fn set_overlay_window_level(window: &WebviewWindow) {
         if ns_window.is_null() { return; }
         // NSScreenSaverWindowLevel = 1000, acima de qualquer janela de app
         let _: () = msg_send![ns_window, setLevel: 1000i64];
-        // Preserva comportamentos existentes e adiciona CanJoinAllSpaces (bit 0)
+        // Keep existing behaviour, add CanJoinAllSpaces (1) and FullScreenAuxiliary (256)
+        // so the overlays also show over a fullscreen game.
         let current: u64 = msg_send![ns_window, collectionBehavior];
-        let _: () = msg_send![ns_window, setCollectionBehavior: current | 1u64];
+        let _: () = msg_send![ns_window, setCollectionBehavior: current | 1u64 | 256u64];
     }
 }
 
@@ -615,12 +622,16 @@ fn show_overlay(app: &tauri::AppHandle, payload: RewardPayload) {
         });
     }
 
-    // Auto-hide after 15 seconds
+    // rewards::screen_closing hides it when the countdown ends (or after asking
+    // which reward you took). This is only a safety net if that never comes.
     let overlay_clone = overlay.clone();
+    let shown_for = rewards::generation();
     thread::spawn(move || {
-        thread::sleep(Duration::from_secs(15));
-        let _ = overlay_clone.emit("hide-overlay", ());
-        let _ = overlay_clone.hide();
+        thread::sleep(Duration::from_secs(45));
+        if rewards::generation() == shown_for {
+            let _ = overlay_clone.emit("hide-overlay", ());
+            let _ = overlay_clone.hide();
+        }
     });
 }
 
@@ -833,18 +844,48 @@ fn warframe_window() -> Result<CaptureWindow, String> {
         .ok_or_else(|| format!("window \"{WARFRAME_WINDOW_NAME}\" not found"))
 }
 
+/// Crop the reward-name strip of the relic screen (same area as before) and
+/// save it for the OCR daemon.
+fn save_reward_strip(image: &DynamicImage) -> Result<(), String> {
+    const REWARD_WIDTH: f32 = 968.0;
+    const REWARD_HEIGHT: f32 = 235.0;
+    const REWARD_YDISPLAY: f32 = 316.0;
+    const LINE_HEIGHT: f32 = 48.0;
+    let (w, h) = (image.width() as f32, image.height() as f32);
+    let s = if image.width() * 9 > image.height() * 16 { h / 1080.0 } else { w / 1920.0 };
+    let most_width = REWARD_WIDTH * s;
+    let left = (w / 2.0 - most_width / 2.0).max(0.0);
+    let top = (h / 2.0 - (REWARD_YDISPLAY - REWARD_HEIGHT + LINE_HEIGHT) * s).max(0.0);
+    let bot = h / 2.0 - (REWARD_YDISPLAY - REWARD_HEIGHT) * s;
+    let strip = image.crop_imm(left as u32, top as u32, most_width as u32, (bot - top).max(1.0) as u32);
+    strip
+        .save("/tmp/wfinfo_prefilter.png")
+        .map_err(|e| format!("couldn't save reward strip: {e}"))
+}
+
 fn run_detection(app: &tauri::AppHandle) -> Result<Option<RewardPayload>, String> {
     log_to_file("[run_detection] capturando janela Warframe...");
+    let t0 = Instant::now();
     let window = warframe_window()?;
+    let t_find = t0.elapsed().as_millis();
     let frame = window
         .capture_image()
         .map_err(|err| format!("failed to capture Warframe window: {err}"))?;
+    let t_cap = t0.elapsed().as_millis();
     let image = DynamicImage::ImageRgba8(frame);
     save_debug_image(&image, "/tmp/wfinfo_capture.png");
+    let t_save = t0.elapsed().as_millis();
 
-    let theme = ocr::detect_theme(&image);
-    let _parts = ocr::extract_parts(&image, theme);
-    log_to_file(&format!("[run_detection] partes extraídas: {}", _parts.len()));
+    // Only the strip with the reward names is needed: the OCR daemon reads it
+    // from /tmp/wfinfo_prefilter.png. (The old theme detection + part split
+    // scanned the whole screen on every core and its result wasn't used; that
+    // took 2-5 s per try and made the game lag.)
+    save_reward_strip(&image)?;
+    log_to_file(&format!(
+        "[run_detection] strip saved (find window {t_find} ms, capture {t_cap} ms, total {} ms)",
+        t0.elapsed().as_millis()
+    ));
+    let _ = t_save;
 
     log_to_file("[run_detection] chamando daemon OCR...");
     let json_line = match call_ocr_daemon("/tmp/wfinfo_prefilter.png", app) {
@@ -968,6 +1009,15 @@ async fn fetch_market_top(slug: String, rank: Option<u32>) -> Result<String, Str
         .cloned()
         .collect();
 
+    // Price against sellers who are in game right now (what warframe.market
+    // shows first). "Online" sellers are often away from the game and their
+    // cheap listings dragged prices down (e.g. Akjagara Prime Barrel: 20 and 24
+    // from "online" sellers while everyone in game sat at 29-30). Only fall
+    // back to online sellers when fewer than 3 are in game.
+    let is_ingame = |o: &serde_json::Value| o.pointer("/user/status").and_then(|v| v.as_str()) == Some("ingame");
+    if sell.iter().filter(|o| is_ingame(o)).count() >= 3 {
+        sell.retain(|o| is_ingame(o));
+    }
     sell.sort_by_key(&price);
     buy.sort_by_key(|o| std::cmp::Reverse(price(o)));
     sell.truncate(TOP_N);
@@ -1224,6 +1274,7 @@ fn test_trade_overlay(app: tauri::AppHandle) {
         }],
         buyer: "Bizuaxd".to_string(),
         platinum: 25,
+        record: None,
     };
     show_trade_overlay(&app, payload);
 }
@@ -1239,6 +1290,7 @@ fn test_trade_overlay_set(app: tauri::AppHandle) {
         ],
         buyer: "Bizuaxd".to_string(),
         platinum: 70,
+        record: None,
     };
     show_trade_overlay(&app, payload);
 }
@@ -3932,138 +3984,20 @@ fn wfmarket_logout() -> Result<(), String> {
 }
 
 async fn set_wfmarket_status_inner(status: &str) -> Result<(), String> {
-    use futures_util::{SinkExt, StreamExt};
-    use tokio_tungstenite::tungstenite::Message;
-
-    let auth = read_wfmarket_auth_file();
-    if auth.jwt.is_empty() {
-        return Err("Not logged in to warframe.market".to_string());
+    // One-shot status change (used on quit). The live status is kept by the
+    // persistent connection in presence.rs.
+    let res = presence::set_status_once(status).await;
+    match &res {
+        Ok(()) => log_to_file(&format!("[wfmarket_ws] status set to {status} ok")),
+        Err(e) => log_to_file(&format!("[wfmarket_ws] status {status} failed: {e}")),
     }
-
-    let key = tokio_tungstenite::tungstenite::handshake::client::generate_key();
-    let request = http::Request::builder()
-        .uri("wss://ws.warframe.market/socket")
-        .header("Host", "ws.warframe.market")
-        .header("Connection", "Upgrade")
-        .header("Upgrade", "websocket")
-        .header("Sec-WebSocket-Version", "13")
-        .header("Sec-WebSocket-Key", key)
-        .header("Sec-WebSocket-Protocol", "wfm")
-        .body(())
-        .map_err(|e| e.to_string())?;
-
-    let addrs = tokio::net::lookup_host(("ws.warframe.market", 443))
-        .await
-        .map_err(|e| format!("DNS lookup failed: {e}"))?
-        .collect::<Vec<_>>();
-    let mut ipv4_addrs: Vec<_> = addrs.iter().filter(|a| a.is_ipv4()).collect();
-    if ipv4_addrs.is_empty() {
-        ipv4_addrs = addrs.iter().collect();
-    }
-    log_to_file(&format!(
-        "[wfmarket_ws] resolved {} addresses, trying {:?}",
-        addrs.len(),
-        ipv4_addrs
-    ));
-
-    let mut ws = None;
-    for addr in ipv4_addrs {
-        log_to_file(&format!("[wfmarket_ws] connecting to {addr}"));
-        let tcp = tokio::time::timeout(
-            std::time::Duration::from_secs(5),
-            tokio::net::TcpStream::connect(*addr),
-        )
-        .await
-        .map_err(|_| format!("TCP connect to {addr} timed out"))?;
-        let tcp = tcp.map_err(|e| format!("TCP connect to {addr} failed: {e}"))?;
-        let connected = tokio::time::timeout(
-            std::time::Duration::from_secs(5),
-            tokio_tungstenite::client_async_tls(request.clone(), tcp),
-        )
-        .await
-        .map_err(|_| format!("TLS handshake to {addr} timed out"))?;
-        match connected {
-            Ok((socket, _)) => {
-                ws = Some(socket);
-                break;
-            }
-            Err(e) => log_to_file(&format!("[wfmarket_ws] TLS handshake to {addr} failed: {e}")),
-        }
-    }
-    let mut ws = ws.ok_or_else(|| "WebSocket connect failed on all resolved addresses".to_string())?;
-
-    let timeout_dur = std::time::Duration::from_secs(8);
-
-    let auth_msg = serde_json::json!({
-        "route": "@wfm|cmd/auth/signIn",
-        "id": "1",
-        "payload": { "token": auth.jwt }
-    })
-    .to_string();
-    ws.send(Message::Text(auth_msg)).await.map_err(|e| e.to_string())?;
-
-    let auth_result = tokio::time::timeout(timeout_dur, async {
-        while let Some(msg) = ws.next().await {
-            let msg = msg.map_err(|e| e.to_string())?;
-            if let Message::Text(txt) = msg {
-                let v: serde_json::Value = serde_json::from_str(&txt).unwrap_or_default();
-                let route = v["route"].as_str().unwrap_or("");
-                log_to_file(&format!("[wfmarket_ws] rx: {route}"));
-                if route == "@wfm|cmd/auth/signIn:ok" {
-                    return Ok(());
-                }
-                if route.ends_with(":error") {
-                    return Err(format!("Auth error: {}", v["payload"]));
-                }
-            }
-        }
-        Err("WebSocket closed before auth response".to_string())
-    })
-    .await
-    .map_err(|_| "Auth response timed out".to_string())?;
-
-    auth_result?;
-
-    let status_msg = serde_json::json!({
-        "route": "@wfm|cmd/status/set",
-        "id": "2",
-        "payload": { "status": status, "duration": 21600 }
-    })
-    .to_string();
-    ws.send(Message::Text(status_msg)).await.map_err(|e| e.to_string())?;
-
-    let status_result = tokio::time::timeout(timeout_dur, async {
-        while let Some(msg) = ws.next().await {
-            let msg = msg.map_err(|e| e.to_string())?;
-            if let Message::Text(txt) = msg {
-                let v: serde_json::Value = serde_json::from_str(&txt).unwrap_or_default();
-                let route = v["route"].as_str().unwrap_or("");
-                log_to_file(&format!("[wfmarket_ws] rx: {route}"));
-                if route == "@wfm|cmd/status/set:ok" {
-                    return Ok(());
-                }
-                if route.ends_with(":error") {
-                    return Err(format!("Status error: {}", v["payload"]));
-                }
-            }
-        }
-        Err("WebSocket closed before status response".to_string())
-    })
-    .await
-    .map_err(|_| "Status response timed out".to_string())?;
-
-    ws.close(None).await.ok();
-    log_to_file(&format!("[wfmarket_ws] status set to {status} ok"));
-    status_result
+    res
 }
 
 #[tauri::command]
 async fn wfmarket_set_status(status: String) -> Result<(), String> {
-    let valid = ["ingame", "online", "invisible"];
-    if !valid.contains(&status.as_str()) {
-        return Err(format!("Invalid status: {status}"));
-    }
-    set_wfmarket_status_inner(&status).await
+    // Routed through the persistent presence connection so it actually sticks.
+    presence::set_mode_from_status(&status)
 }
 
 #[tauri::command]
@@ -5283,6 +5217,8 @@ struct TradeSuccessPayload {
     items: Vec<TradeItem>,
     buyer: String,
     platinum: u32,
+    /// What was taken out of the inventory for this trade (for Undo).
+    record: Option<inventory::TradeRecord>,
 }
 
 fn parse_trade_item(raw: &str) -> TradeItem {
@@ -5393,7 +5329,7 @@ fn parse_trade_from_buffer(buf: &[String]) -> Option<TradeSuccessPayload> {
         return None;
     }
 
-    Some(TradeSuccessPayload { items, buyer, platinum })
+    Some(TradeSuccessPayload { items, buyer, platinum, record: None })
 }
 
 static LINE_RING: LazyLock<Mutex<Vec<String>>> = LazyLock::new(|| Mutex::new(Vec::new()));
@@ -5444,9 +5380,41 @@ fn monitor_ee_log(app: tauri::AppHandle) {
         log_to_file(&format!("[ee_log] monitorando EE.log: {}", log_path.display()));
 
         let mut reader_pos: u64 = reader.seek(SeekFrom::Current(0)).unwrap_or(0);
+        let mut pending_build: Option<(String, Instant)> = None;
+
+        // Catch up on what happened while WFHub was closed or restarting:
+        // continue from where we stopped last time if it's the same log file.
+        // Trades and builds from that gap are applied; old reward screens are
+        // skipped (they're over).
+        let mut catch_up_until: u64 = 0;
+        {
+            let saved: Option<serde_json::Value> = fs::read_to_string(data_path("ee_log_pos.json"))
+                .ok()
+                .and_then(|t| serde_json::from_str(&t).ok());
+            if let Some(v) = saved {
+                let same_file = v["path"].as_str() == Some(log_path.to_string_lossy().as_ref());
+                let pos = v["pos"].as_u64().unwrap_or(0);
+                if same_file && pos > 0 && pos <= reader_pos && reader_pos - pos < 20_000_000 {
+                    if reader.seek(SeekFrom::Start(pos)).is_ok() {
+                        log_to_file(&format!("[ee_log] catching up {} bytes since last run", reader_pos - pos));
+                        catch_up_until = reader_pos;
+                        reader_pos = pos;
+                    }
+                }
+            }
+        }
+        let mut last_saved_pos = reader_pos;
+        let mut last_save = Instant::now();
 
         'monitor: loop {
             thread::sleep(Duration::from_millis(200));
+
+            if reader_pos != last_saved_pos && last_save.elapsed() >= Duration::from_secs(2) {
+                let body = serde_json::json!({ "path": log_path.to_string_lossy(), "pos": reader_pos }).to_string();
+                let _ = fs::write(data_path("ee_log_pos.json"), body);
+                last_saved_pos = reader_pos;
+                last_save = Instant::now();
+            }
 
             // Re-read the configured path so changes apply without a restart.
             if get_log_path() != log_path {
@@ -5471,6 +5439,7 @@ fn monitor_ee_log(app: tauri::AppHandle) {
                         push_ring(line.clone());
 
                         let trimmed = line.trim().to_string();
+                        let catching_up = reader_pos < catch_up_until;
 
                         // Trigger only on real prime reward screens.
                         let is_reward_trigger = trimmed.contains("VoidProjections: OpenVoidProjectionRewardScreen");
@@ -5478,36 +5447,146 @@ fn monitor_ee_log(app: tauri::AppHandle) {
                             || trimmed.ends_with("The trade was successful!")
                             || trimmed.contains("The trade was successful!");
 
-                        if is_reward_trigger && last_trigger.elapsed() >= cooldown {
-                            last_trigger = Instant::now();
-                            log_to_file(&format!("[ee_log] trigger: {}", trimmed));
-                            thread::sleep(Duration::from_millis(3500));
-                            match run_detection(&app) {
-                                Ok(Some(payload)) => {
-                                    log_to_file(&format!("[ee_log] {} itens detectados", payload.items.len()));
-                                    append_reward_history(&payload);
-                                    show_overlay(&app, payload);
-                                }
-                                Ok(None) => {
-                                    log_to_file("[ee_log] OCR sem partes detectadas");
-                                }
-                                Err(e) => {
-                                    log_to_file(&format!("[ee_log] erro: {e}"));
+                        // Foundry: "Are you sure you want to build 'GYRE PRIME CHASSIS'?"
+                        // then "Spot-building ..." once you confirm.
+                        if let Some(i) = trimmed.find("Are you sure you want to build '") {
+                            let rest = &trimmed[i + "Are you sure you want to build '".len()..];
+                            if let Some(end) = rest.find('\'') {
+                                pending_build = Some((rest[..end].to_string(), Instant::now()));
+                            }
+                        }
+                        // The OK click logs "Dialog::SendResult(4)" right after the question.
+                        // Any other result (Cancel / Esc) drops the pending build.
+                        let dialog_result = trimmed.find("Dialog::SendResult(").map(|i| {
+                            let rest = &trimmed[i + "Dialog::SendResult(".len()..];
+                            rest.split(')').next().unwrap_or("").trim().to_string()
+                        });
+                        if let Some(code) = &dialog_result {
+                            if code != "4" && pending_build.is_some() {
+                                log_to_file(&format!("[build] dialog closed with result {code}, not counting it"));
+                                pending_build = None;
+                            }
+                        }
+                        let build_confirmed = trimmed.contains("Spot-building ")
+                            || dialog_result.as_deref() == Some("4");
+                        if build_confirmed {
+                            if let Some((product, at)) = pending_build.take() {
+                                log_to_file(&format!("[build] confirmed: {product}"));
+                                if at.elapsed() < Duration::from_secs(60) {
+                                    if let Some(record) = inventory::apply_build(&product) {
+                                        let _ = app.emit("inventory-changed", &record);
+                                        let _ = app.emit("reward-picked", serde_json::json!({ "name": format!("built {product}"), "source": "foundry" }));
+                                    }
                                 }
                             }
-                            reader.seek(SeekFrom::End(0)).ok();
-                            reader_pos = reader.seek(SeekFrom::Current(0)).unwrap_or(reader_pos);
-                            break;
+                        }
+
+                        if trimmed.contains("local player gets reward") {
+                            rewards::own_reward_line(&trimmed);
+                        }
+                        if !catching_up && trimmed.contains("ProjectionRewardChoice.lua: Selection countdown done") {
+                            let app_c = app.clone();
+                            thread::spawn(move || rewards::screen_closing(&app_c));
+                        }
+
+                        if trimmed.contains("ProjectionRewardChoice.lua: Got rewards") {
+                            rewards::CARDS_SHOWN.store(true, std::sync::atomic::Ordering::SeqCst);
+                        }
+
+                        if is_reward_trigger && !catching_up && last_trigger.elapsed() >= cooldown {
+                            last_trigger = Instant::now();
+                            rewards::DETECTING.store(true, std::sync::atomic::Ordering::SeqCst);
+                            rewards::screen_opened();
+                            log_to_file(&format!("[ee_log] trigger: {}", trimmed));
+                            // Read the screen in the background so this log reader
+                            // keeps up ("local player gets reward", "Selection
+                            // countdown done"). Doing it inline delayed those lines
+                            // by up to 30 s. Try after 1.5 s and retry while the
+                            // cards are still animating in.
+                            let app_d = app.clone();
+                            thread::spawn(move || {
+                                // Read the screen right away and keep reading every
+                                // ~0.35 s until the cards are there. Don't wait for the
+                                // log's "Got rewards": Warframe writes EE.log in bursts,
+                                // so that line can arrive several seconds late. Each try
+                                // is cheap (~0.05 s capture + ~0.15 s text read).
+                                let start = Instant::now();
+                                let primes = |r: &Result<Option<RewardPayload>, String>| -> Vec<String> {
+                                    match r {
+                                        Ok(Some(p)) => p.items.iter().filter(|i| i.name.contains(" Prime") || i.name.contains("Forma")).map(|i| i.name.clone()).collect(),
+                                        _ => Vec::new(),
+                                    }
+                                };
+                                thread::sleep(Duration::from_millis(300));
+                                let mut result = run_detection(&app_d);
+                                let mut prev = primes(&result);
+                                // Done when 2+ rewards are read, or when the same 1 reward
+                                // is read twice in a row (solo / 1 card).
+                                while rewards::is_open() && start.elapsed() < Duration::from_secs(22) {
+                                    if prev.len() >= 2 {
+                                        break;
+                                    }
+                                    thread::sleep(Duration::from_millis(350));
+                                    result = run_detection(&app_d);
+                                    let now = primes(&result);
+                                    if now.len() == 1 && now == prev {
+                                        break;
+                                    }
+                                    prev = now;
+                                }
+                                // Cards slide in one after another: one more look, keep
+                                // whichever read found more of them.
+                                if prev.len() >= 1 && prev.len() < 4 && rewards::is_open() {
+                                    thread::sleep(Duration::from_millis(350));
+                                    let again = run_detection(&app_d);
+                                    if primes(&again).len() > prev.len() {
+                                        result = again;
+                                    }
+                                }
+                                rewards::DETECTING.store(false, std::sync::atomic::Ordering::SeqCst);
+                                match result {
+                                    Ok(Some(payload)) => {
+                                        log_to_file(&format!("[ee_log] {} itens detectados", payload.items.len()));
+                                        append_reward_history(&payload);
+                                        // Too late if the reward screen already closed.
+                                        if rewards::is_open() {
+                                            show_overlay(&app_d, payload);
+                                        }
+                                    }
+                                    Ok(None) => log_to_file("[ee_log] OCR sem partes detectadas"),
+                                    Err(e) => log_to_file(&format!("[ee_log] erro: {e}")),
+                                }
+                            });
                         }
 
                         if is_trade_success {
                             log_to_file("[ee_log] trade bem-sucedido detectado");
-                            if let Some(payload) = find_recent_trade_context() {
+                            if let Some(mut payload) = find_recent_trade_context() {
                                 log_to_file(&format!(
                                     "[ee_log] trade: {} itens, comprador={}, plat={}",
                                     payload.items.len(), payload.buyer, payload.platinum
                                 ));
+                                // Take what you gave away out of the inventory.
+                                let given: Vec<(String, u32)> = payload
+                                    .items
+                                    .iter()
+                                    .map(|i| (i.name.clone(), i.quantity.max(1)))
+                                    .collect();
+                                let record = inventory::apply_trade(&payload.buyer, payload.platinum, &given);
+                                let _ = app.emit("inventory-changed", &record);
+                                payload.record = Some(record);
                                 show_trade_overlay(&app, payload);
+                                // Take what you sold off your warframe.market listings
+                                // right away, so buyers stop messaging about it.
+                                let app_m = app.clone();
+                                tauri::async_runtime::spawn(async move {
+                                    let res = market_sync::sync_after_trade(given).await;
+                                    log_to_file(&format!(
+                                        "[market] after trade: closed {:?}, not listed {:?}, error {:?}",
+                                        res.closed, res.not_listed, res.error
+                                    ));
+                                    let _ = app_m.emit("market-synced", &res);
+                                });
                             } else {
                                 log_to_file("[ee_log] trade: nao foi possivel extrair contexto do log");
                             }
@@ -5522,9 +5601,6 @@ fn monitor_ee_log(app: tauri::AppHandle) {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    let toggle_shortcut_id = Shortcut::from_str("CmdOrCtrl+Shift+W")
-        .expect("failed to parse toggle shortcut")
-        .id();
 
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![
@@ -5578,6 +5654,25 @@ pub fn run() {
             wfmarket_save_jwt,
             wfmarket_logout,
             wfmarket_set_status,
+            presence::wfmarket_get_presence,
+            hotkeys::get_hotkeys,
+            inventory::read_trade_history,
+            inventory::undo_trade,
+            mini::get_ui_prefs,
+            prices::get_price_refresh,
+            prices::refresh_prices_now,
+            rewards::set_reward_pick,
+            mini::set_ui_pref,
+            mini::show_main_window,
+            mini::read_user_json,
+            mini::write_user_json,
+            hotkeys::set_hotkeys,
+            hotkeys::pause_hotkeys,
+            presence::wfmarket_set_presence_mode,
+            inventory::set_inventory_count,
+            sell::read_set_components,
+            sell::build_set_components,
+            sell::read_sell_snapshot,
             wfmarket_create_sell_order,
             wfmarket_get_orders,
             wfmarket_update_order,
@@ -5596,12 +5691,19 @@ pub fn run() {
         .plugin(
             tauri_plugin_global_shortcut::Builder::new()
                 .with_handler(move |app, shortcut, event| {
-                    if event.state() == ShortcutState::Pressed
-                        && shortcut.id() == toggle_shortcut_id
-                    {
-                        if let Some(window) = app.get_webview_window("main") {
-                            toggle_main_window(&window);
+                    if event.state() != ShortcutState::Pressed {
+                        return;
+                    }
+                    match hotkeys::action_for(shortcut.id()) {
+                        Some(hotkeys::Action::Toggle) => {
+                            if let Some(window) = app.get_webview_window("main") {
+                                toggle_main_window(&window);
+                            }
                         }
+                        Some(hotkeys::Action::Scan(scan_type)) => {
+                            hotkeys::toggle_scan(app, scan_type);
+                        }
+                        None => {}
                     }
                 })
                 .build(),
@@ -5664,6 +5766,12 @@ pub fn run() {
             let app_for_daemon = app.handle().clone();
             thread::spawn(move || init_ocr_daemon(&app_for_daemon));
 
+            // --- warframe.market presence (keeps Online / In game status alive) ---
+            presence::start();
+            mini::start(app.handle().clone());
+            sell::ensure_set_components(app.handle().clone());
+            prices::start(app.handle().clone());
+
             // --- EE.log monitor ---
             let app_handle_log = app.handle().clone();
             thread::spawn(move || monitor_ee_log(app_handle_log));
@@ -5684,7 +5792,7 @@ pub fn run() {
             }
 
             // --- Global hotkeys ---
-            app.handle().global_shortcut().register("CmdOrCtrl+Shift+W")?;
+            hotkeys::init(app.handle());
 
             Ok(())
         })

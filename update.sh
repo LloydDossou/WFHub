@@ -84,6 +84,9 @@ fetch_json "$BROWSE_BASE/ExportRelics.json"       "$DATA_DIR/ExportRelics.json"
 
 "$PYTHON" "$DIR/scripts/data/build_items_prices.py" || failed=1
 
+# Which parts (and how many of each) every prime set needs. Incremental.
+"$PYTHON" "$DIR/scripts/data/build_set_components.py" || failed=1
+
 # Icons do Circuit (auto-crescente: a cada update adiciona os itens da rotacao atual)
 "$PYTHON" "$DIR/scripts/data/build_circuit_images.py" || failed=1
 

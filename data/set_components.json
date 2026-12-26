@@ -1,0 +1,4544 @@
+{
+ "Acceltra Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Acceltra Prime Barrel",
+    "qty": 1,
+    "slug": "acceltra_prime_barrel"
+   },
+   {
+    "ducats": 15,
+    "name": "Acceltra Prime Blueprint",
+    "qty": 1,
+    "slug": "acceltra_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Acceltra Prime Receiver",
+    "qty": 1,
+    "slug": "acceltra_prime_receiver"
+   },
+   {
+    "ducats": 65,
+    "name": "Acceltra Prime Stock",
+    "qty": 1,
+    "slug": "acceltra_prime_stock"
+   }
+  ],
+  "set_name": "Acceltra Prime Set",
+  "set_slug": "acceltra_prime_set"
+ },
+ "Afentis Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Afentis Prime Barrel",
+    "qty": 1,
+    "slug": "afentis_prime_barrel"
+   },
+   {
+    "ducats": 100,
+    "name": "Afentis Prime Blade",
+    "qty": 1,
+    "slug": "afentis_prime_blade"
+   },
+   {
+    "ducats": 100,
+    "name": "Afentis Prime Blueprint",
+    "qty": 1,
+    "slug": "afentis_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Afentis Prime Handle",
+    "qty": 1,
+    "slug": "afentis_prime_handle"
+   }
+  ],
+  "set_name": "Afentis Prime Set",
+  "set_slug": "afentis_prime_set"
+ },
+ "Afuris Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Afuris Prime Barrel",
+    "qty": 2,
+    "slug": "afuris_prime_barrel"
+   },
+   {
+    "ducats": 15,
+    "name": "Afuris Prime Blueprint",
+    "qty": 1,
+    "slug": "afuris_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Afuris Prime Link",
+    "qty": 1,
+    "slug": "afuris_prime_link"
+   },
+   {
+    "ducats": 100,
+    "name": "Afuris Prime Receiver",
+    "qty": 2,
+    "slug": "afuris_prime_receiver"
+   }
+  ],
+  "set_name": "Afuris Prime Set",
+  "set_slug": "afuris_prime_set"
+ },
+ "Akarius Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Akarius Prime Barrel",
+    "qty": 2,
+    "slug": "akarius_prime_barrel"
+   },
+   {
+    "ducats": 100,
+    "name": "Akarius Prime Blueprint",
+    "qty": 1,
+    "slug": "akarius_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Akarius Prime Link",
+    "qty": 1,
+    "slug": "akarius_prime_link"
+   },
+   {
+    "ducats": 65,
+    "name": "Akarius Prime Receiver",
+    "qty": 2,
+    "slug": "akarius_prime_receiver"
+   }
+  ],
+  "set_name": "Akarius Prime Set",
+  "set_slug": "akarius_prime_set"
+ },
+ "Akbolto Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Akbolto Prime Barrel",
+    "qty": 2,
+    "slug": "akbolto_prime_barrel"
+   },
+   {
+    "ducats": 15,
+    "name": "Akbolto Prime Blueprint",
+    "qty": 1,
+    "slug": "akbolto_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Akbolto Prime Link",
+    "qty": 1,
+    "slug": "akbolto_prime_link"
+   },
+   {
+    "ducats": 100,
+    "name": "Akbolto Prime Receiver",
+    "qty": 2,
+    "slug": "akbolto_prime_receiver"
+   }
+  ],
+  "set_name": "Akbolto Prime Set",
+  "set_slug": "akbolto_prime_set"
+ },
+ "Akbronco Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Akbronco Prime Blueprint",
+    "qty": 1,
+    "slug": "akbronco_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Akbronco Prime Link",
+    "qty": 1,
+    "slug": "akbronco_prime_link"
+   }
+  ],
+  "set_name": "Akbronco Prime Set",
+  "set_slug": "akbronco_prime_set"
+ },
+ "Akjagara Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Akjagara Prime Barrel",
+    "qty": 2,
+    "slug": "akjagara_prime_barrel"
+   },
+   {
+    "ducats": 15,
+    "name": "Akjagara Prime Blueprint",
+    "qty": 1,
+    "slug": "akjagara_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Akjagara Prime Link",
+    "qty": 1,
+    "slug": "akjagara_prime_link"
+   },
+   {
+    "ducats": 45,
+    "name": "Akjagara Prime Receiver",
+    "qty": 2,
+    "slug": "akjagara_prime_receiver"
+   }
+  ],
+  "set_name": "Akjagara Prime Set",
+  "set_slug": "akjagara_prime_set"
+ },
+ "Aklex Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Aklex Prime Blueprint",
+    "qty": 1,
+    "slug": "aklex_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Aklex Prime Link",
+    "qty": 1,
+    "slug": "aklex_prime_link"
+   }
+  ],
+  "set_name": "Aklex Prime Set",
+  "set_slug": "aklex_prime_set"
+ },
+ "Akmagnus Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Akmagnus Prime Blueprint",
+    "qty": 1,
+    "slug": "akmagnus_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Akmagnus Prime Link",
+    "qty": 1,
+    "slug": "akmagnus_prime_link"
+   }
+  ],
+  "set_name": "Akmagnus Prime Set",
+  "set_slug": "akmagnus_prime_set"
+ },
+ "Aksomati Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Aksomati Prime Barrel",
+    "qty": 2,
+    "slug": "aksomati_prime_barrel"
+   },
+   {
+    "ducats": 15,
+    "name": "Aksomati Prime Blueprint",
+    "qty": 1,
+    "slug": "aksomati_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Aksomati Prime Link",
+    "qty": 1,
+    "slug": "aksomati_prime_link"
+   },
+   {
+    "ducats": 15,
+    "name": "Aksomati Prime Receiver",
+    "qty": 2,
+    "slug": "aksomati_prime_receiver"
+   }
+  ],
+  "set_name": "Aksomati Prime Set",
+  "set_slug": "aksomati_prime_set"
+ },
+ "Akstiletto Prime": {
+  "parts": [
+   {
+    "ducats": 25,
+    "name": "Akstiletto Prime Barrel",
+    "qty": 2,
+    "slug": "akstiletto_prime_barrel"
+   },
+   {
+    "ducats": 100,
+    "name": "Akstiletto Prime Blueprint",
+    "qty": 1,
+    "slug": "akstiletto_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Akstiletto Prime Link",
+    "qty": 1,
+    "slug": "akstiletto_prime_link"
+   },
+   {
+    "ducats": 45,
+    "name": "Akstiletto Prime Receiver",
+    "qty": 2,
+    "slug": "akstiletto_prime_receiver"
+   }
+  ],
+  "set_name": "Akstiletto Prime Set",
+  "set_slug": "akstiletto_prime_set"
+ },
+ "Akvasto Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Akvasto Prime Blueprint",
+    "qty": 1,
+    "slug": "akvasto_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Akvasto Prime Link",
+    "qty": 1,
+    "slug": "akvasto_prime_link"
+   }
+  ],
+  "set_name": "Akvasto Prime Set",
+  "set_slug": "akvasto_prime_set"
+ },
+ "Alternox Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Alternox Prime Barrel",
+    "qty": 1,
+    "slug": "alternox_prime_barrel"
+   },
+   {
+    "ducats": 100,
+    "name": "Alternox Prime Blueprint",
+    "qty": 1,
+    "slug": "alternox_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Alternox Prime Receiver",
+    "qty": 1,
+    "slug": "alternox_prime_receiver"
+   },
+   {
+    "ducats": 100,
+    "name": "Alternox Prime Stock",
+    "qty": 1,
+    "slug": "alternox_prime_stock"
+   }
+  ],
+  "set_name": "Alternox Prime Set",
+  "set_slug": "alternox_prime_set"
+ },
+ "Ankyros Prime": {
+  "parts": [
+   {
+    "ducats": 65,
+    "name": "Ankyros Prime Blade",
+    "qty": 2,
+    "slug": "ankyros_prime_blade"
+   },
+   {
+    "ducats": 15,
+    "name": "Ankyros Prime Blueprint",
+    "qty": 1,
+    "slug": "ankyros_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Ankyros Prime Gauntlet",
+    "qty": 2,
+    "slug": "ankyros_prime_gauntlet"
+   }
+  ],
+  "set_name": "Ankyros Prime Set",
+  "set_slug": "ankyros_prime_set"
+ },
+ "Ash Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Ash Prime Blueprint",
+    "qty": 1,
+    "slug": "ash_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Ash Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "ash_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Ash Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "ash_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 65,
+    "name": "Ash Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "ash_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Ash Prime Set",
+  "set_slug": "ash_prime_set"
+ },
+ "Astilla Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Astilla Prime Barrel",
+    "qty": 1,
+    "slug": "astilla_prime_barrel"
+   },
+   {
+    "ducats": 45,
+    "name": "Astilla Prime Blueprint",
+    "qty": 1,
+    "slug": "astilla_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Astilla Prime Receiver",
+    "qty": 1,
+    "slug": "astilla_prime_receiver"
+   },
+   {
+    "ducats": 45,
+    "name": "Astilla Prime Stock",
+    "qty": 1,
+    "slug": "astilla_prime_stock"
+   }
+  ],
+  "set_name": "Astilla Prime Set",
+  "set_slug": "astilla_prime_set"
+ },
+ "Athodai Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Athodai Prime Barrel",
+    "qty": 1,
+    "slug": "athodai_prime_barrel"
+   },
+   {
+    "ducats": 15,
+    "name": "Athodai Prime Blueprint",
+    "qty": 1,
+    "slug": "athodai_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Athodai Prime Receiver",
+    "qty": 1,
+    "slug": "athodai_prime_receiver"
+   }
+  ],
+  "set_name": "Athodai Prime Set",
+  "set_slug": "athodai_prime_set"
+ },
+ "Atlas Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Atlas Prime Blueprint",
+    "qty": 1,
+    "slug": "atlas_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Atlas Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "atlas_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Atlas Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "atlas_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Atlas Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "atlas_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Atlas Prime Set",
+  "set_slug": "atlas_prime_set"
+ },
+ "Ballistica Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Ballistica Prime Blueprint",
+    "qty": 1,
+    "slug": "ballistica_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Ballistica Prime Lower Limb",
+    "qty": 1,
+    "slug": "ballistica_prime_lower_limb"
+   },
+   {
+    "ducats": 45,
+    "name": "Ballistica Prime Receiver",
+    "qty": 1,
+    "slug": "ballistica_prime_receiver"
+   },
+   {
+    "ducats": 45,
+    "name": "Ballistica Prime String",
+    "qty": 1,
+    "slug": "ballistica_prime_string"
+   },
+   {
+    "ducats": 45,
+    "name": "Ballistica Prime Upper Limb",
+    "qty": 1,
+    "slug": "ballistica_prime_upper_limb"
+   }
+  ],
+  "set_name": "Ballistica Prime Set",
+  "set_slug": "ballistica_prime_set"
+ },
+ "Banshee Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Banshee Prime Blueprint",
+    "qty": 1,
+    "slug": "banshee_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Banshee Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "banshee_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Banshee Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "banshee_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 65,
+    "name": "Banshee Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "banshee_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Banshee Prime Set",
+  "set_slug": "banshee_prime_set"
+ },
+ "Baruuk Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Baruuk Prime Blueprint",
+    "qty": 1,
+    "slug": "baruuk_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Baruuk Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "baruuk_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 65,
+    "name": "Baruuk Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "baruuk_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Baruuk Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "baruuk_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Baruuk Prime Set",
+  "set_slug": "baruuk_prime_set"
+ },
+ "Baza Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Baza Prime Barrel",
+    "qty": 1,
+    "slug": "baza_prime_barrel"
+   },
+   {
+    "ducats": 65,
+    "name": "Baza Prime Blueprint",
+    "qty": 1,
+    "slug": "baza_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Baza Prime Receiver",
+    "qty": 1,
+    "slug": "baza_prime_receiver"
+   },
+   {
+    "ducats": 100,
+    "name": "Baza Prime Stock",
+    "qty": 1,
+    "slug": "baza_prime_stock"
+   }
+  ],
+  "set_name": "Baza Prime Set",
+  "set_slug": "baza_prime_set"
+ },
+ "Bo Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Bo Prime Blueprint",
+    "qty": 1,
+    "slug": "bo_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Bo Prime Handle",
+    "qty": 1,
+    "slug": "bo_prime_handle"
+   },
+   {
+    "ducats": 15,
+    "name": "Bo Prime Ornament",
+    "qty": 2,
+    "slug": "bo_prime_ornament"
+   }
+  ],
+  "set_name": "Bo Prime Set",
+  "set_slug": "bo_prime_set"
+ },
+ "Boar Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Boar Prime Barrel",
+    "qty": 1,
+    "slug": "boar_prime_barrel"
+   },
+   {
+    "ducats": 15,
+    "name": "Boar Prime Blueprint",
+    "qty": 1,
+    "slug": "boar_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Boar Prime Receiver",
+    "qty": 1,
+    "slug": "boar_prime_receiver"
+   },
+   {
+    "ducats": 100,
+    "name": "Boar Prime Stock",
+    "qty": 1,
+    "slug": "boar_prime_stock"
+   }
+  ],
+  "set_name": "Boar Prime Set",
+  "set_slug": "boar_prime_set"
+ },
+ "Boltor Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Boltor Prime Barrel",
+    "qty": 1,
+    "slug": "boltor_prime_barrel"
+   },
+   {
+    "ducats": 100,
+    "name": "Boltor Prime Blueprint",
+    "qty": 1,
+    "slug": "boltor_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Boltor Prime Receiver",
+    "qty": 1,
+    "slug": "boltor_prime_receiver"
+   },
+   {
+    "ducats": 15,
+    "name": "Boltor Prime Stock",
+    "qty": 1,
+    "slug": "boltor_prime_stock"
+   }
+  ],
+  "set_name": "Boltor Prime Set",
+  "set_slug": "boltor_prime_set"
+ },
+ "Braton Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Braton Prime Barrel",
+    "qty": 1,
+    "slug": "braton_prime_barrel"
+   },
+   {
+    "ducats": 25,
+    "name": "Braton Prime Blueprint",
+    "qty": 1,
+    "slug": "braton_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Braton Prime Receiver",
+    "qty": 1,
+    "slug": "braton_prime_receiver"
+   },
+   {
+    "ducats": 25,
+    "name": "Braton Prime Stock",
+    "qty": 1,
+    "slug": "braton_prime_stock"
+   }
+  ],
+  "set_name": "Braton Prime Set",
+  "set_slug": "braton_prime_set"
+ },
+ "Bronco Prime": {
+  "parts": [
+   {
+    "ducats": 25,
+    "name": "Bronco Prime Barrel",
+    "qty": 1,
+    "slug": "bronco_prime_barrel"
+   },
+   {
+    "ducats": 15,
+    "name": "Bronco Prime Blueprint",
+    "qty": 1,
+    "slug": "bronco_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Bronco Prime Receiver",
+    "qty": 1,
+    "slug": "bronco_prime_receiver"
+   }
+  ],
+  "set_name": "Bronco Prime Set",
+  "set_slug": "bronco_prime_set"
+ },
+ "Burston Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Burston Prime Barrel",
+    "qty": 1,
+    "slug": "burston_prime_barrel"
+   },
+   {
+    "ducats": 15,
+    "name": "Burston Prime Blueprint",
+    "qty": 1,
+    "slug": "burston_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Burston Prime Receiver",
+    "qty": 1,
+    "slug": "burston_prime_receiver"
+   },
+   {
+    "ducats": 15,
+    "name": "Burston Prime Stock",
+    "qty": 1,
+    "slug": "burston_prime_stock"
+   }
+  ],
+  "set_name": "Burston Prime Set",
+  "set_slug": "burston_prime_set"
+ },
+ "Caliban Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Caliban Prime Blueprint",
+    "qty": 1,
+    "slug": "caliban_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Caliban Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "caliban_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Caliban Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "caliban_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Caliban Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "caliban_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Caliban Prime Set",
+  "set_slug": "caliban_prime_set"
+ },
+ "Carrier Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Carrier Prime Blueprint",
+    "qty": 1,
+    "slug": "carrier_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Carrier Prime Carapace",
+    "qty": 1,
+    "slug": "carrier_prime_carapace"
+   },
+   {
+    "ducats": 65,
+    "name": "Carrier Prime Cerebrum",
+    "qty": 1,
+    "slug": "carrier_prime_cerebrum"
+   },
+   {
+    "ducats": 15,
+    "name": "Carrier Prime Systems",
+    "qty": 1,
+    "slug": "carrier_prime_systems"
+   }
+  ],
+  "set_name": "Carrier Prime Set",
+  "set_slug": "carrier_prime_set"
+ },
+ "Cedo Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Cedo Prime Barrel",
+    "qty": 1,
+    "slug": "cedo_prime_barrel"
+   },
+   {
+    "ducats": 100,
+    "name": "Cedo Prime Blueprint",
+    "qty": 1,
+    "slug": "cedo_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Cedo Prime Receiver",
+    "qty": 1,
+    "slug": "cedo_prime_receiver"
+   },
+   {
+    "ducats": 15,
+    "name": "Cedo Prime Stock",
+    "qty": 1,
+    "slug": "cedo_prime_stock"
+   }
+  ],
+  "set_name": "Cedo Prime Set",
+  "set_slug": "cedo_prime_set"
+ },
+ "Cernos Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Cernos Prime Blueprint",
+    "qty": 1,
+    "slug": "cernos_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Cernos Prime Grip",
+    "qty": 1,
+    "slug": "cernos_prime_grip"
+   },
+   {
+    "ducats": 100,
+    "name": "Cernos Prime Lower Limb",
+    "qty": 1,
+    "slug": "cernos_prime_lower_limb"
+   },
+   {
+    "ducats": 25,
+    "name": "Cernos Prime String",
+    "qty": 1,
+    "slug": "cernos_prime_string"
+   },
+   {
+    "ducats": 15,
+    "name": "Cernos Prime Upper Limb",
+    "qty": 1,
+    "slug": "cernos_prime_upper_limb"
+   }
+  ],
+  "set_name": "Cernos Prime Set",
+  "set_slug": "cernos_prime_set"
+ },
+ "Chroma Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Chroma Prime Blueprint",
+    "qty": 1,
+    "slug": "chroma_prime_blueprint"
+   },
+   {
+    "ducats": 25,
+    "name": "Chroma Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "chroma_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Chroma Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "chroma_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 65,
+    "name": "Chroma Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "chroma_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Chroma Prime Set",
+  "set_slug": "chroma_prime_set"
+ },
+ "Citrine Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Citrine Prime Blueprint",
+    "qty": 1,
+    "slug": "citrine_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Citrine Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "citrine_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Citrine Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "citrine_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Citrine Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "citrine_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Citrine Prime Set",
+  "set_slug": "citrine_prime_set"
+ },
+ "Cobra & Crane Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Cobra & Crane Prime Blade",
+    "qty": 1,
+    "slug": "cobra_and_crane_prime_blade"
+   },
+   {
+    "ducats": 45,
+    "name": "Cobra & Crane Prime Blueprint",
+    "qty": 1,
+    "slug": "cobra_and_crane_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Cobra & Crane Prime Guard",
+    "qty": 1,
+    "slug": "cobra_and_crane_prime_guard"
+   },
+   {
+    "ducats": 15,
+    "name": "Cobra & Crane Prime Hilt",
+    "qty": 1,
+    "slug": "cobra_and_crane_prime_hilt"
+   }
+  ],
+  "set_name": "Cobra & Crane Prime Set",
+  "set_slug": "cobra_and_crane_prime_set"
+ },
+ "Corinth Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Corinth Prime Barrel",
+    "qty": 1,
+    "slug": "corinth_prime_barrel"
+   },
+   {
+    "ducats": 15,
+    "name": "Corinth Prime Blueprint",
+    "qty": 1,
+    "slug": "corinth_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Corinth Prime Receiver",
+    "qty": 1,
+    "slug": "corinth_prime_receiver"
+   },
+   {
+    "ducats": 100,
+    "name": "Corinth Prime Stock",
+    "qty": 1,
+    "slug": "corinth_prime_stock"
+   }
+  ],
+  "set_name": "Corinth Prime Set",
+  "set_slug": "corinth_prime_set"
+ },
+ "Corufell Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Corufell Prime Blueprint",
+    "qty": 1,
+    "slug": "corufell_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Corufell Prime Handle",
+    "qty": 1,
+    "slug": "corufell_prime_handle"
+   },
+   {
+    "ducats": 100,
+    "name": "Corufell Prime Receiver",
+    "qty": 1,
+    "slug": "corufell_prime_receiver"
+   },
+   {
+    "ducats": 15,
+    "name": "Corufell Prime Stock",
+    "qty": 1,
+    "slug": "corufell_prime_stock"
+   }
+  ],
+  "set_name": "Corufell Prime Set",
+  "set_slug": "corufell_prime_set"
+ },
+ "Corvas Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Corvas Prime Barrel",
+    "qty": 1,
+    "slug": "corvas_prime_barrel"
+   },
+   {
+    "ducats": 45,
+    "name": "Corvas Prime Blueprint",
+    "qty": 1,
+    "slug": "corvas_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Corvas Prime Receiver",
+    "qty": 1,
+    "slug": "corvas_prime_receiver"
+   },
+   {
+    "ducats": 15,
+    "name": "Corvas Prime Stock",
+    "qty": 1,
+    "slug": "corvas_prime_stock"
+   }
+  ],
+  "set_name": "Corvas Prime Set",
+  "set_slug": "corvas_prime_set"
+ },
+ "Daikyu Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Daikyu Prime Blueprint",
+    "qty": 1,
+    "slug": "daikyu_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Daikyu Prime Grip",
+    "qty": 1,
+    "slug": "daikyu_prime_grip"
+   },
+   {
+    "ducats": 45,
+    "name": "Daikyu Prime Lower Limb",
+    "qty": 1,
+    "slug": "daikyu_prime_lower_limb"
+   },
+   {
+    "ducats": 15,
+    "name": "Daikyu Prime String",
+    "qty": 1,
+    "slug": "daikyu_prime_string"
+   },
+   {
+    "ducats": 45,
+    "name": "Daikyu Prime Upper Limb",
+    "qty": 1,
+    "slug": "daikyu_prime_upper_limb"
+   }
+  ],
+  "set_name": "Daikyu Prime Set",
+  "set_slug": "daikyu_prime_set"
+ },
+ "Dakra Prime": {
+  "parts": [
+   {
+    "ducats": 65,
+    "name": "Dakra Prime Blade",
+    "qty": 1,
+    "slug": "dakra_prime_blade"
+   },
+   {
+    "ducats": 45,
+    "name": "Dakra Prime Blueprint",
+    "qty": 1,
+    "slug": "dakra_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Dakra Prime Handle",
+    "qty": 1,
+    "slug": "dakra_prime_handle"
+   }
+  ],
+  "set_name": "Dakra Prime Set",
+  "set_slug": "dakra_prime_set"
+ },
+ "Destreza Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Destreza Prime Blade",
+    "qty": 1,
+    "slug": "destreza_prime_blade"
+   },
+   {
+    "ducats": 45,
+    "name": "Destreza Prime Blueprint",
+    "qty": 1,
+    "slug": "destreza_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Destreza Prime Handle",
+    "qty": 1,
+    "slug": "destreza_prime_handle"
+   }
+  ],
+  "set_name": "Destreza Prime Set",
+  "set_slug": "destreza_prime_set"
+ },
+ "Dethcube Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Dethcube Prime Blueprint",
+    "qty": 1,
+    "slug": "dethcube_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Dethcube Prime Carapace",
+    "qty": 1,
+    "slug": "dethcube_prime_carapace"
+   },
+   {
+    "ducats": 65,
+    "name": "Dethcube Prime Cerebrum",
+    "qty": 1,
+    "slug": "dethcube_prime_cerebrum"
+   },
+   {
+    "ducats": 15,
+    "name": "Dethcube Prime Systems",
+    "qty": 1,
+    "slug": "dethcube_prime_systems"
+   }
+  ],
+  "set_name": "Dethcube Prime Set",
+  "set_slug": "dethcube_prime_set"
+ },
+ "Dual Kamas Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Dual Kamas Prime Blade",
+    "qty": 2,
+    "slug": "dual_kamas_prime_blade"
+   },
+   {
+    "ducats": 15,
+    "name": "Dual Kamas Prime Blueprint",
+    "qty": 1,
+    "slug": "dual_kamas_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Dual Kamas Prime Handle",
+    "qty": 2,
+    "slug": "dual_kamas_prime_handle"
+   }
+  ],
+  "set_name": "Dual Kamas Prime Set",
+  "set_slug": "dual_kamas_prime_set"
+ },
+ "Dual Keres Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Dual Keres Prime Blade",
+    "qty": 2,
+    "slug": "dual_keres_prime_blade"
+   },
+   {
+    "ducats": 100,
+    "name": "Dual Keres Prime Blueprint",
+    "qty": 1,
+    "slug": "dual_keres_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Dual Keres Prime Handle",
+    "qty": 2,
+    "slug": "dual_keres_prime_handle"
+   }
+  ],
+  "set_name": "Dual Keres Prime Set",
+  "set_slug": "dual_keres_prime_set"
+ },
+ "Dual Zoren Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Dual Zoren Prime Blade",
+    "qty": 2,
+    "slug": "dual_zoren_prime_blade"
+   },
+   {
+    "ducats": 45,
+    "name": "Dual Zoren Prime Blueprint",
+    "qty": 1,
+    "slug": "dual_zoren_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Dual Zoren Prime Handle",
+    "qty": 2,
+    "slug": "dual_zoren_prime_handle"
+   }
+  ],
+  "set_name": "Dual Zoren Prime Set",
+  "set_slug": "dual_zoren_prime_set"
+ },
+ "Ember Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Ember Prime Blueprint",
+    "qty": 1,
+    "slug": "ember_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Ember Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "ember_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Ember Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "ember_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Ember Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "ember_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Ember Prime Set",
+  "set_slug": "ember_prime_set"
+ },
+ "Epitaph Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Epitaph Prime Barrel",
+    "qty": 1,
+    "slug": "epitaph_prime_barrel"
+   },
+   {
+    "ducats": 15,
+    "name": "Epitaph Prime Blueprint",
+    "qty": 1,
+    "slug": "epitaph_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Epitaph Prime Receiver",
+    "qty": 1,
+    "slug": "epitaph_prime_receiver"
+   }
+  ],
+  "set_name": "Epitaph Prime Set",
+  "set_slug": "epitaph_prime_set"
+ },
+ "Equinox Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Equinox Prime Blueprint",
+    "qty": 1,
+    "slug": "equinox_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Equinox Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "equinox_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Equinox Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "equinox_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Equinox Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "equinox_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Equinox Prime Set",
+  "set_slug": "equinox_prime_set"
+ },
+ "Euphona Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Euphona Prime Barrel",
+    "qty": 1,
+    "slug": "euphona_prime_barrel"
+   },
+   {
+    "ducats": 15,
+    "name": "Euphona Prime Blueprint",
+    "qty": 1,
+    "slug": "euphona_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Euphona Prime Receiver",
+    "qty": 1,
+    "slug": "euphona_prime_receiver"
+   }
+  ],
+  "set_name": "Euphona Prime Set",
+  "set_slug": "euphona_prime_set"
+ },
+ "Fang Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Fang Prime Blade",
+    "qty": 2,
+    "slug": "fang_prime_blade"
+   },
+   {
+    "ducats": 15,
+    "name": "Fang Prime Blueprint",
+    "qty": 1,
+    "slug": "fang_prime_blueprint"
+   },
+   {
+    "ducats": 25,
+    "name": "Fang Prime Handle",
+    "qty": 2,
+    "slug": "fang_prime_handle"
+   }
+  ],
+  "set_name": "Fang Prime Set",
+  "set_slug": "fang_prime_set"
+ },
+ "Fragor Prime": {
+  "parts": [
+   {
+    "ducats": 65,
+    "name": "Fragor Prime Blueprint",
+    "qty": 1,
+    "slug": "fragor_prime_blueprint"
+   },
+   {
+    "ducats": 65,
+    "name": "Fragor Prime Handle",
+    "qty": 1,
+    "slug": "fragor_prime_handle"
+   },
+   {
+    "ducats": 15,
+    "name": "Fragor Prime Head",
+    "qty": 1,
+    "slug": "fragor_prime_head"
+   }
+  ],
+  "set_name": "Fragor Prime Set",
+  "set_slug": "fragor_prime_set"
+ },
+ "Frost Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Frost Prime Blueprint",
+    "qty": 1,
+    "slug": "frost_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Frost Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "frost_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Frost Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "frost_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Frost Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "frost_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Frost Prime Set",
+  "set_slug": "frost_prime_set"
+ },
+ "Fulmin Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Fulmin Prime Barrel",
+    "qty": 1,
+    "slug": "fulmin_prime_barrel"
+   },
+   {
+    "ducats": 45,
+    "name": "Fulmin Prime Blueprint",
+    "qty": 1,
+    "slug": "fulmin_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Fulmin Prime Receiver",
+    "qty": 1,
+    "slug": "fulmin_prime_receiver"
+   },
+   {
+    "ducats": 45,
+    "name": "Fulmin Prime Stock",
+    "qty": 1,
+    "slug": "fulmin_prime_stock"
+   }
+  ],
+  "set_name": "Fulmin Prime Set",
+  "set_slug": "fulmin_prime_set"
+ },
+ "Galatine Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Galatine Prime Blade",
+    "qty": 1,
+    "slug": "galatine_prime_blade"
+   },
+   {
+    "ducats": 100,
+    "name": "Galatine Prime Blueprint",
+    "qty": 1,
+    "slug": "galatine_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Galatine Prime Handle",
+    "qty": 1,
+    "slug": "galatine_prime_handle"
+   }
+  ],
+  "set_name": "Galatine Prime Set",
+  "set_slug": "galatine_prime_set"
+ },
+ "Gara Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Gara Prime Blueprint",
+    "qty": 1,
+    "slug": "gara_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Gara Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "gara_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Gara Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "gara_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Gara Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "gara_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Gara Prime Set",
+  "set_slug": "gara_prime_set"
+ },
+ "Garuda Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Garuda Prime Blueprint",
+    "qty": 1,
+    "slug": "garuda_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Garuda Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "garuda_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Garuda Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "garuda_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 65,
+    "name": "Garuda Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "garuda_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Garuda Prime Set",
+  "set_slug": "garuda_prime_set"
+ },
+ "Gauss Prime": {
+  "parts": [
+   {
+    "ducats": 25,
+    "name": "Gauss Prime Blueprint",
+    "qty": 1,
+    "slug": "gauss_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Gauss Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "gauss_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Gauss Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "gauss_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Gauss Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "gauss_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Gauss Prime Set",
+  "set_slug": "gauss_prime_set"
+ },
+ "Glaive Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Glaive Prime Blade",
+    "qty": 2,
+    "slug": "glaive_prime_blade"
+   },
+   {
+    "ducats": 100,
+    "name": "Glaive Prime Blueprint",
+    "qty": 1,
+    "slug": "glaive_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Glaive Prime Disc",
+    "qty": 1,
+    "slug": "glaive_prime_disc"
+   }
+  ],
+  "set_name": "Glaive Prime Set",
+  "set_slug": "glaive_prime_set"
+ },
+ "Gram Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Gram Prime Blade",
+    "qty": 1,
+    "slug": "gram_prime_blade"
+   },
+   {
+    "ducats": 45,
+    "name": "Gram Prime Blueprint",
+    "qty": 1,
+    "slug": "gram_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Gram Prime Handle",
+    "qty": 1,
+    "slug": "gram_prime_handle"
+   }
+  ],
+  "set_name": "Gram Prime Set",
+  "set_slug": "gram_prime_set"
+ },
+ "Grendel Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Grendel Prime Blueprint",
+    "qty": 1,
+    "slug": "grendel_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Grendel Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "grendel_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Grendel Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "grendel_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 65,
+    "name": "Grendel Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "grendel_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Grendel Prime Set",
+  "set_slug": "grendel_prime_set"
+ },
+ "Guandao Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Guandao Prime Blade",
+    "qty": 2,
+    "slug": "guandao_prime_blade"
+   },
+   {
+    "ducats": 45,
+    "name": "Guandao Prime Blueprint",
+    "qty": 1,
+    "slug": "guandao_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Guandao Prime Handle",
+    "qty": 1,
+    "slug": "guandao_prime_handle"
+   }
+  ],
+  "set_name": "Guandao Prime Set",
+  "set_slug": "guandao_prime_set"
+ },
+ "Gunsen Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Gunsen Prime Blade",
+    "qty": 2,
+    "slug": "gunsen_prime_blade"
+   },
+   {
+    "ducats": 15,
+    "name": "Gunsen Prime Blueprint",
+    "qty": 1,
+    "slug": "gunsen_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Gunsen Prime Handle",
+    "qty": 2,
+    "slug": "gunsen_prime_handle"
+   }
+  ],
+  "set_name": "Gunsen Prime Set",
+  "set_slug": "gunsen_prime_set"
+ },
+ "Gyre Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Gyre Prime Blueprint",
+    "qty": 1,
+    "slug": "gyre_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Gyre Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "gyre_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Gyre Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "gyre_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Gyre Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "gyre_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Gyre Prime Set",
+  "set_slug": "gyre_prime_set"
+ },
+ "Harrow Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Harrow Prime Blueprint",
+    "qty": 1,
+    "slug": "harrow_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Harrow Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "harrow_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Harrow Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "harrow_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Harrow Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "harrow_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Harrow Prime Set",
+  "set_slug": "harrow_prime_set"
+ },
+ "Helios Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Helios Prime Blueprint",
+    "qty": 1,
+    "slug": "helios_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Helios Prime Carapace",
+    "qty": 1,
+    "slug": "helios_prime_carapace"
+   },
+   {
+    "ducats": 100,
+    "name": "Helios Prime Cerebrum",
+    "qty": 1,
+    "slug": "helios_prime_cerebrum"
+   },
+   {
+    "ducats": 45,
+    "name": "Helios Prime Systems",
+    "qty": 1,
+    "slug": "helios_prime_systems"
+   }
+  ],
+  "set_name": "Helios Prime Set",
+  "set_slug": "helios_prime_set"
+ },
+ "Hikou Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Hikou Prime Blueprint",
+    "qty": 1,
+    "slug": "hikou_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Hikou Prime Pouch",
+    "qty": 2,
+    "slug": "hikou_prime_pouch"
+   },
+   {
+    "ducats": 15,
+    "name": "Hikou Prime Stars",
+    "qty": 2,
+    "slug": "hikou_prime_stars"
+   }
+  ],
+  "set_name": "Hikou Prime Set",
+  "set_slug": "hikou_prime_set"
+ },
+ "Hildryn Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Hildryn Prime Blueprint",
+    "qty": 1,
+    "slug": "hildryn_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Hildryn Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "hildryn_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Hildryn Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "hildryn_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Hildryn Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "hildryn_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Hildryn Prime Set",
+  "set_slug": "hildryn_prime_set"
+ },
+ "Hydroid Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Hydroid Prime Blueprint",
+    "qty": 1,
+    "slug": "hydroid_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Hydroid Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "hydroid_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Hydroid Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "hydroid_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Hydroid Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "hydroid_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Hydroid Prime Set",
+  "set_slug": "hydroid_prime_set"
+ },
+ "Hystrix Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Hystrix Prime Barrel",
+    "qty": 1,
+    "slug": "hystrix_prime_barrel"
+   },
+   {
+    "ducats": 45,
+    "name": "Hystrix Prime Blueprint",
+    "qty": 1,
+    "slug": "hystrix_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Hystrix Prime Receiver",
+    "qty": 1,
+    "slug": "hystrix_prime_receiver"
+   }
+  ],
+  "set_name": "Hystrix Prime Set",
+  "set_slug": "hystrix_prime_set"
+ },
+ "Inaros Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Inaros Prime Blueprint",
+    "qty": 1,
+    "slug": "inaros_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Inaros Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "inaros_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Inaros Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "inaros_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Inaros Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "inaros_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Inaros Prime Set",
+  "set_slug": "inaros_prime_set"
+ },
+ "Ivara Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Ivara Prime Blueprint",
+    "qty": 1,
+    "slug": "ivara_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Ivara Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "ivara_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Ivara Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "ivara_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Ivara Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "ivara_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Ivara Prime Set",
+  "set_slug": "ivara_prime_set"
+ },
+ "Karyst Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Karyst Prime Blade",
+    "qty": 1,
+    "slug": "karyst_prime_blade"
+   },
+   {
+    "ducats": 15,
+    "name": "Karyst Prime Blueprint",
+    "qty": 1,
+    "slug": "karyst_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Karyst Prime Handle",
+    "qty": 1,
+    "slug": "karyst_prime_handle"
+   }
+  ],
+  "set_name": "Karyst Prime Set",
+  "set_slug": "karyst_prime_set"
+ },
+ "Kavasa Prime Kubrow Collar": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Kavasa Prime Band",
+    "qty": 1,
+    "slug": "kavasa_prime_band"
+   },
+   {
+    "ducats": 65,
+    "name": "Kavasa Prime Buckle",
+    "qty": 1,
+    "slug": "kavasa_prime_buckle"
+   },
+   {
+    "ducats": 45,
+    "name": "Kavasa Prime Kubrow Collar Blueprint",
+    "qty": 1,
+    "slug": "kavasa_prime_kubrow_collar_blueprint"
+   }
+  ],
+  "set_name": "Kavasa Prime Kubrow Collar Set",
+  "set_slug": "kavasa_prime_kubrow_collar_set"
+ },
+ "Kestrel Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Kestrel Prime Blade",
+    "qty": 2,
+    "slug": "kestrel_prime_blade"
+   },
+   {
+    "ducats": 45,
+    "name": "Kestrel Prime Blueprint",
+    "qty": 1,
+    "slug": "kestrel_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Kestrel Prime Grip",
+    "qty": 1,
+    "slug": "kestrel_prime_grip"
+   }
+  ],
+  "set_name": "Kestrel Prime Set",
+  "set_slug": "kestrel_prime_set"
+ },
+ "Khora Prime": {
+  "parts": [
+   {
+    "ducats": 65,
+    "name": "Khora Prime Blueprint",
+    "qty": 1,
+    "slug": "khora_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Khora Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "khora_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Khora Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "khora_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Khora Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "khora_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Khora Prime Set",
+  "set_slug": "khora_prime_set"
+ },
+ "Knell Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Knell Prime Barrel",
+    "qty": 1,
+    "slug": "knell_prime_barrel"
+   },
+   {
+    "ducats": 15,
+    "name": "Knell Prime Blueprint",
+    "qty": 1,
+    "slug": "knell_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Knell Prime Receiver",
+    "qty": 1,
+    "slug": "knell_prime_receiver"
+   }
+  ],
+  "set_name": "Knell Prime Set",
+  "set_slug": "knell_prime_set"
+ },
+ "Kogake Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Kogake Prime Blueprint",
+    "qty": 1,
+    "slug": "kogake_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Kogake Prime Boot",
+    "qty": 2,
+    "slug": "kogake_prime_boot"
+   },
+   {
+    "ducats": 100,
+    "name": "Kogake Prime Gauntlet",
+    "qty": 2,
+    "slug": "kogake_prime_gauntlet"
+   }
+  ],
+  "set_name": "Kogake Prime Set",
+  "set_slug": "kogake_prime_set"
+ },
+ "Kompressa Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Kompressa Prime Barrel",
+    "qty": 1,
+    "slug": "kompressa_prime_barrel"
+   },
+   {
+    "ducats": 15,
+    "name": "Kompressa Prime Blueprint",
+    "qty": 1,
+    "slug": "kompressa_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Kompressa Prime Receiver",
+    "qty": 1,
+    "slug": "kompressa_prime_receiver"
+   }
+  ],
+  "set_name": "Kompressa Prime Set",
+  "set_slug": "kompressa_prime_set"
+ },
+ "Kronen Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Kronen Prime Blade",
+    "qty": 2,
+    "slug": "kronen_prime_blade"
+   },
+   {
+    "ducats": 15,
+    "name": "Kronen Prime Blueprint",
+    "qty": 1,
+    "slug": "kronen_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Kronen Prime Handle",
+    "qty": 2,
+    "slug": "kronen_prime_handle"
+   }
+  ],
+  "set_name": "Kronen Prime Set",
+  "set_slug": "kronen_prime_set"
+ },
+ "Larkspur Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Larkspur Prime Barrel",
+    "qty": 1,
+    "slug": "larkspur_prime_barrel"
+   },
+   {
+    "ducats": 15,
+    "name": "Larkspur Prime Blueprint",
+    "qty": 1,
+    "slug": "larkspur_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Larkspur Prime Receiver",
+    "qty": 1,
+    "slug": "larkspur_prime_receiver"
+   },
+   {
+    "ducats": 45,
+    "name": "Larkspur Prime Stock",
+    "qty": 1,
+    "slug": "larkspur_prime_stock"
+   }
+  ],
+  "set_name": "Larkspur Prime Set",
+  "set_slug": "larkspur_prime_set"
+ },
+ "Latron Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Latron Prime Barrel",
+    "qty": 1,
+    "slug": "latron_prime_barrel"
+   },
+   {
+    "ducats": 15,
+    "name": "Latron Prime Blueprint",
+    "qty": 1,
+    "slug": "latron_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Latron Prime Receiver",
+    "qty": 1,
+    "slug": "latron_prime_receiver"
+   },
+   {
+    "ducats": 15,
+    "name": "Latron Prime Stock",
+    "qty": 1,
+    "slug": "latron_prime_stock"
+   }
+  ],
+  "set_name": "Latron Prime Set",
+  "set_slug": "latron_prime_set"
+ },
+ "Lavos Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Lavos Prime Blueprint",
+    "qty": 1,
+    "slug": "lavos_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Lavos Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "lavos_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Lavos Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "lavos_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Lavos Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "lavos_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Lavos Prime Set",
+  "set_slug": "lavos_prime_set"
+ },
+ "Lex Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Lex Prime Barrel",
+    "qty": 1,
+    "slug": "lex_prime_barrel"
+   },
+   {
+    "ducats": 25,
+    "name": "Lex Prime Blueprint",
+    "qty": 1,
+    "slug": "lex_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Lex Prime Receiver",
+    "qty": 1,
+    "slug": "lex_prime_receiver"
+   }
+  ],
+  "set_name": "Lex Prime Set",
+  "set_slug": "lex_prime_set"
+ },
+ "Limbo Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Limbo Prime Blueprint",
+    "qty": 1,
+    "slug": "limbo_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Limbo Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "limbo_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Limbo Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "limbo_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Limbo Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "limbo_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Limbo Prime Set",
+  "set_slug": "limbo_prime_set"
+ },
+ "Loki Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Loki Prime Blueprint",
+    "qty": 1,
+    "slug": "loki_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Loki Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "loki_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Loki Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "loki_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Loki Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "loki_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Loki Prime Set",
+  "set_slug": "loki_prime_set"
+ },
+ "Mag Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Mag Prime Blueprint",
+    "qty": 1,
+    "slug": "mag_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Mag Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "mag_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Mag Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "mag_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Mag Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "mag_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Mag Prime Set",
+  "set_slug": "mag_prime_set"
+ },
+ "Magnus Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Magnus Prime Barrel",
+    "qty": 1,
+    "slug": "magnus_prime_barrel"
+   },
+   {
+    "ducats": 15,
+    "name": "Magnus Prime Blueprint",
+    "qty": 1,
+    "slug": "magnus_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Magnus Prime Receiver",
+    "qty": 1,
+    "slug": "magnus_prime_receiver"
+   }
+  ],
+  "set_name": "Magnus Prime Set",
+  "set_slug": "magnus_prime_set"
+ },
+ "Masseter Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Masseter Prime Blade",
+    "qty": 1,
+    "slug": "masseter_prime_blade"
+   },
+   {
+    "ducats": 45,
+    "name": "Masseter Prime Blueprint",
+    "qty": 1,
+    "slug": "masseter_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Masseter Prime Handle",
+    "qty": 1,
+    "slug": "masseter_prime_handle"
+   }
+  ],
+  "set_name": "Masseter Prime Set",
+  "set_slug": "masseter_prime_set"
+ },
+ "Mesa Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Mesa Prime Blueprint",
+    "qty": 1,
+    "slug": "mesa_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Mesa Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "mesa_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Mesa Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "mesa_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Mesa Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "mesa_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Mesa Prime Set",
+  "set_slug": "mesa_prime_set"
+ },
+ "Mirage Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Mirage Prime Blueprint",
+    "qty": 1,
+    "slug": "mirage_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Mirage Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "mirage_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Mirage Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "mirage_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Mirage Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "mirage_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Mirage Prime Set",
+  "set_slug": "mirage_prime_set"
+ },
+ "Nagantaka Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Nagantaka Prime Barrel",
+    "qty": 1,
+    "slug": "nagantaka_prime_barrel"
+   },
+   {
+    "ducats": 100,
+    "name": "Nagantaka Prime Blueprint",
+    "qty": 1,
+    "slug": "nagantaka_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Nagantaka Prime Receiver",
+    "qty": 1,
+    "slug": "nagantaka_prime_receiver"
+   },
+   {
+    "ducats": 45,
+    "name": "Nagantaka Prime Stock",
+    "qty": 1,
+    "slug": "nagantaka_prime_stock"
+   }
+  ],
+  "set_name": "Nagantaka Prime Set",
+  "set_slug": "nagantaka_prime_set"
+ },
+ "Nami Skyla Prime": {
+  "parts": [
+   {
+    "ducats": 65,
+    "name": "Nami Skyla Prime Blade",
+    "qty": 2,
+    "slug": "nami_skyla_prime_blade"
+   },
+   {
+    "ducats": 15,
+    "name": "Nami Skyla Prime Blueprint",
+    "qty": 1,
+    "slug": "nami_skyla_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Nami Skyla Prime Handle",
+    "qty": 2,
+    "slug": "nami_skyla_prime_handle"
+   }
+  ],
+  "set_name": "Nami Skyla Prime Set",
+  "set_slug": "nami_skyla_prime_set"
+ },
+ "Nautilus Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Nautilus Prime Blueprint",
+    "qty": 1,
+    "slug": "nautilus_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Nautilus Prime Carapace",
+    "qty": 1,
+    "slug": "nautilus_prime_carapace"
+   },
+   {
+    "ducats": 100,
+    "name": "Nautilus Prime Cerebrum",
+    "qty": 1,
+    "slug": "nautilus_prime_cerebrum"
+   },
+   {
+    "ducats": 45,
+    "name": "Nautilus Prime Systems",
+    "qty": 1,
+    "slug": "nautilus_prime_systems"
+   }
+  ],
+  "set_name": "Nautilus Prime Set",
+  "set_slug": "nautilus_prime_set"
+ },
+ "Nekros Prime": {
+  "parts": [
+   {
+    "ducats": 65,
+    "name": "Nekros Prime Blueprint",
+    "qty": 1,
+    "slug": "nekros_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Nekros Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "nekros_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Nekros Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "nekros_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Nekros Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "nekros_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Nekros Prime Set",
+  "set_slug": "nekros_prime_set"
+ },
+ "Nezha Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Nezha Prime Blueprint",
+    "qty": 1,
+    "slug": "nezha_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Nezha Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "nezha_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Nezha Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "nezha_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Nezha Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "nezha_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Nezha Prime Set",
+  "set_slug": "nezha_prime_set"
+ },
+ "Nidus Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Nidus Prime Blueprint",
+    "qty": 1,
+    "slug": "nidus_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Nidus Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "nidus_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 65,
+    "name": "Nidus Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "nidus_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Nidus Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "nidus_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Nidus Prime Set",
+  "set_slug": "nidus_prime_set"
+ },
+ "Nikana Prime": {
+  "parts": [
+   {
+    "ducats": 65,
+    "name": "Nikana Prime Blade",
+    "qty": 1,
+    "slug": "nikana_prime_blade"
+   },
+   {
+    "ducats": 25,
+    "name": "Nikana Prime Blueprint",
+    "qty": 1,
+    "slug": "nikana_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Nikana Prime Hilt",
+    "qty": 1,
+    "slug": "nikana_prime_hilt"
+   }
+  ],
+  "set_name": "Nikana Prime Set",
+  "set_slug": "nikana_prime_set"
+ },
+ "Ninkondi Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Ninkondi Prime Blueprint",
+    "qty": 1,
+    "slug": "ninkondi_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Ninkondi Prime Chain",
+    "qty": 1,
+    "slug": "ninkondi_prime_chain"
+   },
+   {
+    "ducats": 100,
+    "name": "Ninkondi Prime Handle",
+    "qty": 2,
+    "slug": "ninkondi_prime_handle"
+   }
+  ],
+  "set_name": "Ninkondi Prime Set",
+  "set_slug": "ninkondi_prime_set"
+ },
+ "Nova Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Nova Prime Blueprint",
+    "qty": 1,
+    "slug": "nova_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Nova Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "nova_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Nova Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "nova_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Nova Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "nova_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Nova Prime Set",
+  "set_slug": "nova_prime_set"
+ },
+ "Nyx Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Nyx Prime Blueprint",
+    "qty": 1,
+    "slug": "nyx_prime_blueprint"
+   },
+   {
+    "ducats": 65,
+    "name": "Nyx Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "nyx_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Nyx Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "nyx_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Nyx Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "nyx_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Nyx Prime Set",
+  "set_slug": "nyx_prime_set"
+ },
+ "Oberon Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Oberon Prime Blueprint",
+    "qty": 1,
+    "slug": "oberon_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Oberon Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "oberon_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Oberon Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "oberon_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 65,
+    "name": "Oberon Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "oberon_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Oberon Prime Set",
+  "set_slug": "oberon_prime_set"
+ },
+ "Octavia Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Octavia Prime Blueprint",
+    "qty": 1,
+    "slug": "octavia_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Octavia Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "octavia_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Octavia Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "octavia_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Octavia Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "octavia_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Octavia Prime Set",
+  "set_slug": "octavia_prime_set"
+ },
+ "Odonata Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Odonata Prime Blueprint",
+    "qty": 1,
+    "slug": "odonata_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Odonata Prime Harness Blueprint",
+    "qty": 1,
+    "slug": "odonata_prime_harness_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Odonata Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "odonata_prime_systems_blueprint"
+   },
+   {
+    "ducats": 65,
+    "name": "Odonata Prime Wings Blueprint",
+    "qty": 1,
+    "slug": "odonata_prime_wings_blueprint"
+   }
+  ],
+  "set_name": "Odonata Prime Set",
+  "set_slug": "odonata_prime_set"
+ },
+ "Okina Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Okina Prime Blade",
+    "qty": 2,
+    "slug": "okina_prime_blade"
+   },
+   {
+    "ducats": 100,
+    "name": "Okina Prime Blueprint",
+    "qty": 1,
+    "slug": "okina_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Okina Prime Handle",
+    "qty": 2,
+    "slug": "okina_prime_handle"
+   }
+  ],
+  "set_name": "Okina Prime Set",
+  "set_slug": "okina_prime_set"
+ },
+ "Orthos Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Orthos Prime Blade",
+    "qty": 2,
+    "slug": "orthos_prime_blade"
+   },
+   {
+    "ducats": 45,
+    "name": "Orthos Prime Blueprint",
+    "qty": 1,
+    "slug": "orthos_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Orthos Prime Handle",
+    "qty": 1,
+    "slug": "orthos_prime_handle"
+   }
+  ],
+  "set_name": "Orthos Prime Set",
+  "set_slug": "orthos_prime_set"
+ },
+ "Pandero Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Pandero Prime Barrel",
+    "qty": 1,
+    "slug": "pandero_prime_barrel"
+   },
+   {
+    "ducats": 15,
+    "name": "Pandero Prime Blueprint",
+    "qty": 1,
+    "slug": "pandero_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Pandero Prime Receiver",
+    "qty": 1,
+    "slug": "pandero_prime_receiver"
+   }
+  ],
+  "set_name": "Pandero Prime Set",
+  "set_slug": "pandero_prime_set"
+ },
+ "Pangolin Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Pangolin Prime Blade",
+    "qty": 1,
+    "slug": "pangolin_prime_blade"
+   },
+   {
+    "ducats": 100,
+    "name": "Pangolin Prime Blueprint",
+    "qty": 1,
+    "slug": "pangolin_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Pangolin Prime Handle",
+    "qty": 1,
+    "slug": "pangolin_prime_handle"
+   }
+  ],
+  "set_name": "Pangolin Prime Set",
+  "set_slug": "pangolin_prime_set"
+ },
+ "Panthera Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Panthera Prime Barrel",
+    "qty": 1,
+    "slug": "panthera_prime_barrel"
+   },
+   {
+    "ducats": 15,
+    "name": "Panthera Prime Blueprint",
+    "qty": 1,
+    "slug": "panthera_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Panthera Prime Receiver",
+    "qty": 1,
+    "slug": "panthera_prime_receiver"
+   },
+   {
+    "ducats": 45,
+    "name": "Panthera Prime Stock",
+    "qty": 1,
+    "slug": "panthera_prime_stock"
+   }
+  ],
+  "set_name": "Panthera Prime Set",
+  "set_slug": "panthera_prime_set"
+ },
+ "Paris Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Paris Prime Blueprint",
+    "qty": 1,
+    "slug": "paris_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Paris Prime Grip",
+    "qty": 1,
+    "slug": "paris_prime_grip"
+   },
+   {
+    "ducats": 15,
+    "name": "Paris Prime Lower Limb",
+    "qty": 1,
+    "slug": "paris_prime_lower_limb"
+   },
+   {
+    "ducats": 15,
+    "name": "Paris Prime String",
+    "qty": 1,
+    "slug": "paris_prime_string"
+   },
+   {
+    "ducats": 25,
+    "name": "Paris Prime Upper Limb",
+    "qty": 1,
+    "slug": "paris_prime_upper_limb"
+   }
+  ],
+  "set_name": "Paris Prime Set",
+  "set_slug": "paris_prime_set"
+ },
+ "Perigale Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Perigale Prime Barrel",
+    "qty": 1,
+    "slug": "perigale_prime_barrel"
+   },
+   {
+    "ducats": 15,
+    "name": "Perigale Prime Blueprint",
+    "qty": 1,
+    "slug": "perigale_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Perigale Prime Receiver",
+    "qty": 1,
+    "slug": "perigale_prime_receiver"
+   },
+   {
+    "ducats": 15,
+    "name": "Perigale Prime Stock",
+    "qty": 1,
+    "slug": "perigale_prime_stock"
+   }
+  ],
+  "set_name": "Perigale Prime Set",
+  "set_slug": "perigale_prime_set"
+ },
+ "Phantasma Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Phantasma Prime Barrel",
+    "qty": 1,
+    "slug": "phantasma_prime_barrel"
+   },
+   {
+    "ducats": 45,
+    "name": "Phantasma Prime Blueprint",
+    "qty": 1,
+    "slug": "phantasma_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Phantasma Prime Receiver",
+    "qty": 1,
+    "slug": "phantasma_prime_receiver"
+   },
+   {
+    "ducats": 65,
+    "name": "Phantasma Prime Stock",
+    "qty": 1,
+    "slug": "phantasma_prime_stock"
+   }
+  ],
+  "set_name": "Phantasma Prime Set",
+  "set_slug": "phantasma_prime_set"
+ },
+ "Protea Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Protea Prime Blueprint",
+    "qty": 1,
+    "slug": "protea_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Protea Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "protea_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Protea Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "protea_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Protea Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "protea_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Protea Prime Set",
+  "set_slug": "protea_prime_set"
+ },
+ "Pyrana Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Pyrana Prime Barrel",
+    "qty": 1,
+    "slug": "pyrana_prime_barrel"
+   },
+   {
+    "ducats": 100,
+    "name": "Pyrana Prime Blueprint",
+    "qty": 1,
+    "slug": "pyrana_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Pyrana Prime Receiver",
+    "qty": 1,
+    "slug": "pyrana_prime_receiver"
+   }
+  ],
+  "set_name": "Pyrana Prime Set",
+  "set_slug": "pyrana_prime_set"
+ },
+ "Quassus Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Quassus Prime Blade",
+    "qty": 2,
+    "slug": "quassus_prime_blade"
+   },
+   {
+    "ducats": 45,
+    "name": "Quassus Prime Blueprint",
+    "qty": 1,
+    "slug": "quassus_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Quassus Prime Handle",
+    "qty": 2,
+    "slug": "quassus_prime_handle"
+   }
+  ],
+  "set_name": "Quassus Prime Set",
+  "set_slug": "quassus_prime_set"
+ },
+ "Reaper Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Reaper Prime Blade",
+    "qty": 1,
+    "slug": "reaper_prime_blade"
+   },
+   {
+    "ducats": 15,
+    "name": "Reaper Prime Blueprint",
+    "qty": 1,
+    "slug": "reaper_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Reaper Prime Handle",
+    "qty": 1,
+    "slug": "reaper_prime_handle"
+   }
+  ],
+  "set_name": "Reaper Prime Set",
+  "set_slug": "reaper_prime_set"
+ },
+ "Redeemer Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Redeemer Prime Blade",
+    "qty": 1,
+    "slug": "redeemer_prime_blade"
+   },
+   {
+    "ducats": 45,
+    "name": "Redeemer Prime Blueprint",
+    "qty": 1,
+    "slug": "redeemer_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Redeemer Prime Handle",
+    "qty": 1,
+    "slug": "redeemer_prime_handle"
+   }
+  ],
+  "set_name": "Redeemer Prime Set",
+  "set_slug": "redeemer_prime_set"
+ },
+ "Revenant Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Revenant Prime Blueprint",
+    "qty": 1,
+    "slug": "revenant_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Revenant Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "revenant_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Revenant Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "revenant_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Revenant Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "revenant_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Revenant Prime Set",
+  "set_slug": "revenant_prime_set"
+ },
+ "Rhino Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Rhino Prime Blueprint",
+    "qty": 1,
+    "slug": "rhino_prime_blueprint"
+   },
+   {
+    "ducats": 65,
+    "name": "Rhino Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "rhino_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Rhino Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "rhino_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Rhino Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "rhino_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Rhino Prime Set",
+  "set_slug": "rhino_prime_set"
+ },
+ "Rubico Prime": {
+  "parts": [
+   {
+    "ducats": 25,
+    "name": "Rubico Prime Barrel",
+    "qty": 1,
+    "slug": "rubico_prime_barrel"
+   },
+   {
+    "ducats": 100,
+    "name": "Rubico Prime Blueprint",
+    "qty": 1,
+    "slug": "rubico_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Rubico Prime Receiver",
+    "qty": 1,
+    "slug": "rubico_prime_receiver"
+   },
+   {
+    "ducats": 45,
+    "name": "Rubico Prime Stock",
+    "qty": 1,
+    "slug": "rubico_prime_stock"
+   }
+  ],
+  "set_name": "Rubico Prime Set",
+  "set_slug": "rubico_prime_set"
+ },
+ "Sarofang Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Sarofang Prime Blade",
+    "qty": 1,
+    "slug": "sarofang_prime_blade"
+   },
+   {
+    "ducats": 45,
+    "name": "Sarofang Prime Blueprint",
+    "qty": 1,
+    "slug": "sarofang_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Sarofang Prime Handle",
+    "qty": 1,
+    "slug": "sarofang_prime_handle"
+   }
+  ],
+  "set_name": "Sarofang Prime Set",
+  "set_slug": "sarofang_prime_set"
+ },
+ "Saryn Prime": {
+  "parts": [
+   {
+    "ducats": 65,
+    "name": "Saryn Prime Blueprint",
+    "qty": 1,
+    "slug": "saryn_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Saryn Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "saryn_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Saryn Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "saryn_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Saryn Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "saryn_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Saryn Prime Set",
+  "set_slug": "saryn_prime_set"
+ },
+ "Scindo Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Scindo Prime Blade",
+    "qty": 1,
+    "slug": "scindo_prime_blade"
+   },
+   {
+    "ducats": 45,
+    "name": "Scindo Prime Blueprint",
+    "qty": 1,
+    "slug": "scindo_prime_blueprint"
+   },
+   {
+    "ducats": 25,
+    "name": "Scindo Prime Handle",
+    "qty": 1,
+    "slug": "scindo_prime_handle"
+   }
+  ],
+  "set_name": "Scindo Prime Set",
+  "set_slug": "scindo_prime_set"
+ },
+ "Scourge Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Scourge Prime Barrel",
+    "qty": 1,
+    "slug": "scourge_prime_barrel"
+   },
+   {
+    "ducats": 15,
+    "name": "Scourge Prime Blade",
+    "qty": 1,
+    "slug": "scourge_prime_blade"
+   },
+   {
+    "ducats": 100,
+    "name": "Scourge Prime Blueprint",
+    "qty": 1,
+    "slug": "scourge_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Scourge Prime Handle",
+    "qty": 1,
+    "slug": "scourge_prime_handle"
+   }
+  ],
+  "set_name": "Scourge Prime Set",
+  "set_slug": "scourge_prime_set"
+ },
+ "Sevagoth Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Sevagoth Prime Blueprint",
+    "qty": 1,
+    "slug": "sevagoth_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Sevagoth Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "sevagoth_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Sevagoth Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "sevagoth_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Sevagoth Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "sevagoth_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Sevagoth Prime Set",
+  "set_slug": "sevagoth_prime_set"
+ },
+ "Shade Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Shade Prime Blueprint",
+    "qty": 1,
+    "slug": "shade_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Shade Prime Carapace",
+    "qty": 1,
+    "slug": "shade_prime_carapace"
+   },
+   {
+    "ducats": 15,
+    "name": "Shade Prime Cerebrum",
+    "qty": 1,
+    "slug": "shade_prime_cerebrum"
+   },
+   {
+    "ducats": 45,
+    "name": "Shade Prime Systems",
+    "qty": 1,
+    "slug": "shade_prime_systems"
+   }
+  ],
+  "set_name": "Shade Prime Set",
+  "set_slug": "shade_prime_set"
+ },
+ "Sicarus Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Sicarus Prime Barrel",
+    "qty": 1,
+    "slug": "sicarus_prime_barrel"
+   },
+   {
+    "ducats": 15,
+    "name": "Sicarus Prime Blueprint",
+    "qty": 1,
+    "slug": "sicarus_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Sicarus Prime Receiver",
+    "qty": 1,
+    "slug": "sicarus_prime_receiver"
+   }
+  ],
+  "set_name": "Sicarus Prime Set",
+  "set_slug": "sicarus_prime_set"
+ },
+ "Silva & Aegis Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Silva & Aegis Prime Blade",
+    "qty": 1,
+    "slug": "silva_and_aegis_prime_blade"
+   },
+   {
+    "ducats": 45,
+    "name": "Silva & Aegis Prime Blueprint",
+    "qty": 1,
+    "slug": "silva_and_aegis_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Silva & Aegis Prime Guard",
+    "qty": 1,
+    "slug": "silva_and_aegis_prime_guard"
+   },
+   {
+    "ducats": 15,
+    "name": "Silva & Aegis Prime Hilt",
+    "qty": 1,
+    "slug": "silva_and_aegis_prime_hilt"
+   }
+  ],
+  "set_name": "Silva & Aegis Prime Set",
+  "set_slug": "silva_and_aegis_prime_set"
+ },
+ "Soma Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Soma Prime Barrel",
+    "qty": 1,
+    "slug": "soma_prime_barrel"
+   },
+   {
+    "ducats": 15,
+    "name": "Soma Prime Blueprint",
+    "qty": 1,
+    "slug": "soma_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Soma Prime Receiver",
+    "qty": 1,
+    "slug": "soma_prime_receiver"
+   },
+   {
+    "ducats": 100,
+    "name": "Soma Prime Stock",
+    "qty": 1,
+    "slug": "soma_prime_stock"
+   }
+  ],
+  "set_name": "Soma Prime Set",
+  "set_slug": "soma_prime_set"
+ },
+ "Spira Prime": {
+  "parts": [
+   {
+    "ducats": 65,
+    "name": "Spira Prime Blade",
+    "qty": 2,
+    "slug": "spira_prime_blade"
+   },
+   {
+    "ducats": 15,
+    "name": "Spira Prime Blueprint",
+    "qty": 1,
+    "slug": "spira_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Spira Prime Pouch",
+    "qty": 2,
+    "slug": "spira_prime_pouch"
+   }
+  ],
+  "set_name": "Spira Prime Set",
+  "set_slug": "spira_prime_set"
+ },
+ "Steflos Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Steflos Prime Barrel",
+    "qty": 1,
+    "slug": "steflos_prime_barrel"
+   },
+   {
+    "ducats": 45,
+    "name": "Steflos Prime Blueprint",
+    "qty": 1,
+    "slug": "steflos_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Steflos Prime Receiver",
+    "qty": 1,
+    "slug": "steflos_prime_receiver"
+   },
+   {
+    "ducats": 45,
+    "name": "Steflos Prime Stock",
+    "qty": 1,
+    "slug": "steflos_prime_stock"
+   }
+  ],
+  "set_name": "Steflos Prime Set",
+  "set_slug": "steflos_prime_set"
+ },
+ "Stradavar Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Stradavar Prime Barrel",
+    "qty": 1,
+    "slug": "stradavar_prime_barrel"
+   },
+   {
+    "ducats": 100,
+    "name": "Stradavar Prime Blueprint",
+    "qty": 1,
+    "slug": "stradavar_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Stradavar Prime Receiver",
+    "qty": 1,
+    "slug": "stradavar_prime_receiver"
+   },
+   {
+    "ducats": 15,
+    "name": "Stradavar Prime Stock",
+    "qty": 1,
+    "slug": "stradavar_prime_stock"
+   }
+  ],
+  "set_name": "Stradavar Prime Set",
+  "set_slug": "stradavar_prime_set"
+ },
+ "Strun Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Strun Prime Barrel",
+    "qty": 1,
+    "slug": "strun_prime_barrel"
+   },
+   {
+    "ducats": 100,
+    "name": "Strun Prime Blueprint",
+    "qty": 1,
+    "slug": "strun_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Strun Prime Receiver",
+    "qty": 1,
+    "slug": "strun_prime_receiver"
+   },
+   {
+    "ducats": 45,
+    "name": "Strun Prime Stock",
+    "qty": 1,
+    "slug": "strun_prime_stock"
+   }
+  ],
+  "set_name": "Strun Prime Set",
+  "set_slug": "strun_prime_set"
+ },
+ "Styanax Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Styanax Prime Blueprint",
+    "qty": 1,
+    "slug": "styanax_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Styanax Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "styanax_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Styanax Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "styanax_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Styanax Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "styanax_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Styanax Prime Set",
+  "set_slug": "styanax_prime_set"
+ },
+ "Sybaris Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Sybaris Prime Barrel",
+    "qty": 1,
+    "slug": "sybaris_prime_barrel"
+   },
+   {
+    "ducats": 15,
+    "name": "Sybaris Prime Blueprint",
+    "qty": 1,
+    "slug": "sybaris_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Sybaris Prime Receiver",
+    "qty": 1,
+    "slug": "sybaris_prime_receiver"
+   },
+   {
+    "ducats": 15,
+    "name": "Sybaris Prime Stock",
+    "qty": 1,
+    "slug": "sybaris_prime_stock"
+   }
+  ],
+  "set_name": "Sybaris Prime Set",
+  "set_slug": "sybaris_prime_set"
+ },
+ "Tatsu Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Tatsu Prime Blade",
+    "qty": 1,
+    "slug": "tatsu_prime_blade"
+   },
+   {
+    "ducats": 15,
+    "name": "Tatsu Prime Blueprint",
+    "qty": 1,
+    "slug": "tatsu_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Tatsu Prime Handle",
+    "qty": 1,
+    "slug": "tatsu_prime_handle"
+   }
+  ],
+  "set_name": "Tatsu Prime Set",
+  "set_slug": "tatsu_prime_set"
+ },
+ "Tekko Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Tekko Prime Blade",
+    "qty": 2,
+    "slug": "tekko_prime_blade"
+   },
+   {
+    "ducats": 45,
+    "name": "Tekko Prime Blueprint",
+    "qty": 1,
+    "slug": "tekko_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Tekko Prime Gauntlet",
+    "qty": 2,
+    "slug": "tekko_prime_gauntlet"
+   }
+  ],
+  "set_name": "Tekko Prime Set",
+  "set_slug": "tekko_prime_set"
+ },
+ "Tenora Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Tenora Prime Barrel",
+    "qty": 1,
+    "slug": "tenora_prime_barrel"
+   },
+   {
+    "ducats": 15,
+    "name": "Tenora Prime Blueprint",
+    "qty": 1,
+    "slug": "tenora_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Tenora Prime Receiver",
+    "qty": 1,
+    "slug": "tenora_prime_receiver"
+   },
+   {
+    "ducats": 45,
+    "name": "Tenora Prime Stock",
+    "qty": 1,
+    "slug": "tenora_prime_stock"
+   }
+  ],
+  "set_name": "Tenora Prime Set",
+  "set_slug": "tenora_prime_set"
+ },
+ "Tiberon Prime": {
+  "parts": [
+   {
+    "ducats": 65,
+    "name": "Tiberon Prime Barrel",
+    "qty": 1,
+    "slug": "tiberon_prime_barrel"
+   },
+   {
+    "ducats": 25,
+    "name": "Tiberon Prime Blueprint",
+    "qty": 1,
+    "slug": "tiberon_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Tiberon Prime Receiver",
+    "qty": 1,
+    "slug": "tiberon_prime_receiver"
+   },
+   {
+    "ducats": 100,
+    "name": "Tiberon Prime Stock",
+    "qty": 1,
+    "slug": "tiberon_prime_stock"
+   }
+  ],
+  "set_name": "Tiberon Prime Set",
+  "set_slug": "tiberon_prime_set"
+ },
+ "Tigris Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Tigris Prime Barrel",
+    "qty": 1,
+    "slug": "tigris_prime_barrel"
+   },
+   {
+    "ducats": 100,
+    "name": "Tigris Prime Blueprint",
+    "qty": 1,
+    "slug": "tigris_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Tigris Prime Receiver",
+    "qty": 1,
+    "slug": "tigris_prime_receiver"
+   },
+   {
+    "ducats": 15,
+    "name": "Tigris Prime Stock",
+    "qty": 1,
+    "slug": "tigris_prime_stock"
+   }
+  ],
+  "set_name": "Tigris Prime Set",
+  "set_slug": "tigris_prime_set"
+ },
+ "Tipedo Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Tipedo Prime Blueprint",
+    "qty": 1,
+    "slug": "tipedo_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Tipedo Prime Handle",
+    "qty": 1,
+    "slug": "tipedo_prime_handle"
+   },
+   {
+    "ducats": 45,
+    "name": "Tipedo Prime Ornament",
+    "qty": 2,
+    "slug": "tipedo_prime_ornament"
+   }
+  ],
+  "set_name": "Tipedo Prime Set",
+  "set_slug": "tipedo_prime_set"
+ },
+ "Titania Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Titania Prime Blueprint",
+    "qty": 1,
+    "slug": "titania_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Titania Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "titania_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Titania Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "titania_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Titania Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "titania_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Titania Prime Set",
+  "set_slug": "titania_prime_set"
+ },
+ "Trinity Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Trinity Prime Blueprint",
+    "qty": 1,
+    "slug": "trinity_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Trinity Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "trinity_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 25,
+    "name": "Trinity Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "trinity_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Trinity Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "trinity_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Trinity Prime Set",
+  "set_slug": "trinity_prime_set"
+ },
+ "Trumna Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Trumna Prime Barrel",
+    "qty": 1,
+    "slug": "trumna_prime_barrel"
+   },
+   {
+    "ducats": 15,
+    "name": "Trumna Prime Blueprint",
+    "qty": 1,
+    "slug": "trumna_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Trumna Prime Receiver",
+    "qty": 1,
+    "slug": "trumna_prime_receiver"
+   },
+   {
+    "ducats": 45,
+    "name": "Trumna Prime Stock",
+    "qty": 1,
+    "slug": "trumna_prime_stock"
+   }
+  ],
+  "set_name": "Trumna Prime Set",
+  "set_slug": "trumna_prime_set"
+ },
+ "Vadarya Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Vadarya Prime Barrel",
+    "qty": 1,
+    "slug": "vadarya_prime_barrel"
+   },
+   {
+    "ducats": 100,
+    "name": "Vadarya Prime Blueprint",
+    "qty": 1,
+    "slug": "vadarya_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Vadarya Prime Receiver",
+    "qty": 1,
+    "slug": "vadarya_prime_receiver"
+   },
+   {
+    "ducats": 15,
+    "name": "Vadarya Prime Stock",
+    "qty": 1,
+    "slug": "vadarya_prime_stock"
+   }
+  ],
+  "set_name": "Vadarya Prime Set",
+  "set_slug": "vadarya_prime_set"
+ },
+ "Valkyr Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Valkyr Prime Blueprint",
+    "qty": 1,
+    "slug": "valkyr_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Valkyr Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "valkyr_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Valkyr Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "valkyr_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 65,
+    "name": "Valkyr Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "valkyr_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Valkyr Prime Set",
+  "set_slug": "valkyr_prime_set"
+ },
+ "Vasto Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Vasto Prime Barrel",
+    "qty": 1,
+    "slug": "vasto_prime_barrel"
+   },
+   {
+    "ducats": 45,
+    "name": "Vasto Prime Blueprint",
+    "qty": 1,
+    "slug": "vasto_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Vasto Prime Receiver",
+    "qty": 1,
+    "slug": "vasto_prime_receiver"
+   }
+  ],
+  "set_name": "Vasto Prime Set",
+  "set_slug": "vasto_prime_set"
+ },
+ "Vauban Prime": {
+  "parts": [
+   {
+    "ducats": 65,
+    "name": "Vauban Prime Blueprint",
+    "qty": 1,
+    "slug": "vauban_prime_blueprint"
+   },
+   {
+    "ducats": 25,
+    "name": "Vauban Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "vauban_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Vauban Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "vauban_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Vauban Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "vauban_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Vauban Prime Set",
+  "set_slug": "vauban_prime_set"
+ },
+ "Vectis Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Vectis Prime Barrel",
+    "qty": 1,
+    "slug": "vectis_prime_barrel"
+   },
+   {
+    "ducats": 45,
+    "name": "Vectis Prime Blueprint",
+    "qty": 1,
+    "slug": "vectis_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Vectis Prime Receiver",
+    "qty": 1,
+    "slug": "vectis_prime_receiver"
+   },
+   {
+    "ducats": 65,
+    "name": "Vectis Prime Stock",
+    "qty": 1,
+    "slug": "vectis_prime_stock"
+   }
+  ],
+  "set_name": "Vectis Prime Set",
+  "set_slug": "vectis_prime_set"
+ },
+ "Velox Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Velox Prime Barrel",
+    "qty": 1,
+    "slug": "velox_prime_barrel"
+   },
+   {
+    "ducats": 45,
+    "name": "Velox Prime Blueprint",
+    "qty": 1,
+    "slug": "velox_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Velox Prime Receiver",
+    "qty": 1,
+    "slug": "velox_prime_receiver"
+   }
+  ],
+  "set_name": "Velox Prime Set",
+  "set_slug": "velox_prime_set"
+ },
+ "Venato Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Venato Prime Blade",
+    "qty": 1,
+    "slug": "venato_prime_blade"
+   },
+   {
+    "ducats": 45,
+    "name": "Venato Prime Blueprint",
+    "qty": 1,
+    "slug": "venato_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Venato Prime Handle",
+    "qty": 1,
+    "slug": "venato_prime_handle"
+   }
+  ],
+  "set_name": "Venato Prime Set",
+  "set_slug": "venato_prime_set"
+ },
+ "Venka Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Venka Prime Blades",
+    "qty": 2,
+    "slug": "venka_prime_blades"
+   },
+   {
+    "ducats": 45,
+    "name": "Venka Prime Blueprint",
+    "qty": 1,
+    "slug": "venka_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Venka Prime Gauntlet",
+    "qty": 2,
+    "slug": "venka_prime_gauntlet"
+   }
+  ],
+  "set_name": "Venka Prime Set",
+  "set_slug": "venka_prime_set"
+ },
+ "Volnus Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Volnus Prime Blueprint",
+    "qty": 1,
+    "slug": "volnus_prime_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Volnus Prime Handle",
+    "qty": 1,
+    "slug": "volnus_prime_handle"
+   },
+   {
+    "ducats": 45,
+    "name": "Volnus Prime Head",
+    "qty": 1,
+    "slug": "volnus_prime_head"
+   }
+  ],
+  "set_name": "Volnus Prime Set",
+  "set_slug": "volnus_prime_set"
+ },
+ "Volt Prime": {
+  "parts": [
+   {
+    "ducats": 25,
+    "name": "Volt Prime Blueprint",
+    "qty": 1,
+    "slug": "volt_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Volt Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "volt_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 65,
+    "name": "Volt Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "volt_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Volt Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "volt_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Volt Prime Set",
+  "set_slug": "volt_prime_set"
+ },
+ "Voruna Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Voruna Prime Blueprint",
+    "qty": 1,
+    "slug": "voruna_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Voruna Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "voruna_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Voruna Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "voruna_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Voruna Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "voruna_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Voruna Prime Set",
+  "set_slug": "voruna_prime_set"
+ },
+ "Wisp Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Wisp Prime Blueprint",
+    "qty": 1,
+    "slug": "wisp_prime_blueprint"
+   },
+   {
+    "ducats": 65,
+    "name": "Wisp Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "wisp_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Wisp Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "wisp_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Wisp Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "wisp_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Wisp Prime Set",
+  "set_slug": "wisp_prime_set"
+ },
+ "Wukong Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Wukong Prime Blueprint",
+    "qty": 1,
+    "slug": "wukong_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Wukong Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "wukong_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Wukong Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "wukong_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Wukong Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "wukong_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Wukong Prime Set",
+  "set_slug": "wukong_prime_set"
+ },
+ "Wyrm Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Wyrm Prime Blueprint",
+    "qty": 1,
+    "slug": "wyrm_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Wyrm Prime Carapace",
+    "qty": 1,
+    "slug": "wyrm_prime_carapace"
+   },
+   {
+    "ducats": 15,
+    "name": "Wyrm Prime Cerebrum",
+    "qty": 1,
+    "slug": "wyrm_prime_cerebrum"
+   },
+   {
+    "ducats": 45,
+    "name": "Wyrm Prime Systems",
+    "qty": 1,
+    "slug": "wyrm_prime_systems"
+   }
+  ],
+  "set_name": "Wyrm Prime Set",
+  "set_slug": "wyrm_prime_set"
+ },
+ "Xaku Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Xaku Prime Blueprint",
+    "qty": 1,
+    "slug": "xaku_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Xaku Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "xaku_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Xaku Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "xaku_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Xaku Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "xaku_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Xaku Prime Set",
+  "set_slug": "xaku_prime_set"
+ },
+ "Yareli Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Yareli Prime Blueprint",
+    "qty": 1,
+    "slug": "yareli_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Yareli Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "yareli_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Yareli Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "yareli_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Yareli Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "yareli_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Yareli Prime Set",
+  "set_slug": "yareli_prime_set"
+ },
+ "Zakti Prime": {
+  "parts": [
+   {
+    "ducats": 45,
+    "name": "Zakti Prime Barrel",
+    "qty": 1,
+    "slug": "zakti_prime_barrel"
+   },
+   {
+    "ducats": 100,
+    "name": "Zakti Prime Blueprint",
+    "qty": 1,
+    "slug": "zakti_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Zakti Prime Receiver",
+    "qty": 1,
+    "slug": "zakti_prime_receiver"
+   }
+  ],
+  "set_name": "Zakti Prime Set",
+  "set_slug": "zakti_prime_set"
+ },
+ "Zephyr Prime": {
+  "parts": [
+   {
+    "ducats": 65,
+    "name": "Zephyr Prime Blueprint",
+    "qty": 1,
+    "slug": "zephyr_prime_blueprint"
+   },
+   {
+    "ducats": 25,
+    "name": "Zephyr Prime Chassis Blueprint",
+    "qty": 1,
+    "slug": "zephyr_prime_chassis_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Zephyr Prime Neuroptics Blueprint",
+    "qty": 1,
+    "slug": "zephyr_prime_neuroptics_blueprint"
+   },
+   {
+    "ducats": 100,
+    "name": "Zephyr Prime Systems Blueprint",
+    "qty": 1,
+    "slug": "zephyr_prime_systems_blueprint"
+   }
+  ],
+  "set_name": "Zephyr Prime Set",
+  "set_slug": "zephyr_prime_set"
+ },
+ "Zhuge Prime": {
+  "parts": [
+   {
+    "ducats": 100,
+    "name": "Zhuge Prime Barrel",
+    "qty": 1,
+    "slug": "zhuge_prime_barrel"
+   },
+   {
+    "ducats": 45,
+    "name": "Zhuge Prime Blueprint",
+    "qty": 1,
+    "slug": "zhuge_prime_blueprint"
+   },
+   {
+    "ducats": 15,
+    "name": "Zhuge Prime Grip",
+    "qty": 1,
+    "slug": "zhuge_prime_grip"
+   },
+   {
+    "ducats": 45,
+    "name": "Zhuge Prime Receiver",
+    "qty": 1,
+    "slug": "zhuge_prime_receiver"
+   },
+   {
+    "ducats": 15,
+    "name": "Zhuge Prime String",
+    "qty": 1,
+    "slug": "zhuge_prime_string"
+   }
+  ],
+  "set_name": "Zhuge Prime Set",
+  "set_slug": "zhuge_prime_set"
+ },
+ "Zylok Prime": {
+  "parts": [
+   {
+    "ducats": 15,
+    "name": "Zylok Prime Barrel",
+    "qty": 1,
+    "slug": "zylok_prime_barrel"
+   },
+   {
+    "ducats": 100,
+    "name": "Zylok Prime Blueprint",
+    "qty": 1,
+    "slug": "zylok_prime_blueprint"
+   },
+   {
+    "ducats": 45,
+    "name": "Zylok Prime Receiver",
+    "qty": 1,
+    "slug": "zylok_prime_receiver"
+   }
+  ],
+  "set_name": "Zylok Prime Set",
+  "set_slug": "zylok_prime_set"
+ }
+}

@@ -1,0 +1,37 @@
+#!/bin/bash
+# Publishes this WFHub folder as a fork of AdrianBerrs/WFHub on your GitHub.
+# Personal files (market login, inventory, trades, logs, screenshots) are
+# excluded by .gitignore and never uploaded.
+set -e
+SRC="$(cd "$(dirname "$0")" && pwd)"
+export PATH="$HOME/bin:$PATH"
+
+# 1. GitHub command line tool
+if ! command -v gh >/dev/null; then
+  echo "Installing GitHub CLI into ~/bin ..."
+  URL=$(curl -s https://api.github.com/repos/cli/cli/releases/latest | grep -o 'https://[^"]*macOS_arm64.zip' | head -1)
+  [ -z "$URL" ] && { echo "Couldn't find GitHub CLI download. Paste this to Claude."; exit 1; }
+  cd /tmp && curl -sL -o gh.zip "$URL" && unzip -qo gh.zip
+  mkdir -p "$HOME/bin" && cp gh_*_macOS_arm64/bin/gh "$HOME/bin/"
+fi
+
+# 2. Sign in (opens Chrome, you paste a one-time code)
+gh auth status >/dev/null 2>&1 || gh auth login --hostname github.com --git-protocol https --web
+gh auth setup-git
+
+# 3. Fork Adrian's repo and put your version on top
+WORK="$HOME/Downloads/WFHub-github"
+rm -rf "$WORK"; mkdir -p "$WORK"; cd "$WORK"
+gh repo fork AdrianBerrs/WFHub --clone=true --remote=false
+cd WFHub
+rsync -a --delete --exclude .git --exclude target --exclude node_modules \
+  --exclude python --exclude dist --exclude publish.sh "$SRC/" ./
+git add -A
+echo; echo "Files going up:"; git status --short | wc -l
+if git ls-files --cached | grep -qE 'wfmarket_auth|inventory.json|config.json$|trade_history'; then
+  echo "STOP: a personal file got staged. Nothing was uploaded. Paste this to Claude."; exit 1
+fi
+git -c user.name="$(gh api user -q .login)" -c user.email="$(gh api user -q .id)+$(gh api user -q .login)@users.noreply.github.com" \
+  commit -qm "Mac/CrossOver fork: relic overlay, auto pick tracking, trade->market sync, accurate scans, Cybertruck UI, fast launcher"
+git push origin HEAD
+echo; echo "Done: https://github.com/$(gh api user -q .login)/WFHub"

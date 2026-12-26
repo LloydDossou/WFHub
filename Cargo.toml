@@ -13,3 +13,12 @@ codegen-units = 1
 lto = true
 opt-level = "s"
 strip = true
+
+# `npm run tauri dev` builds in debug mode, where the pixel work for scans and
+# the relic overlay (screen capture, cropping, resizing) runs 10-50x slower.
+# Optimize it: dependencies fully, WFHub's own code at level 2.
+[profile.dev]
+opt-level = 2
+
+[profile.dev.package."*"]
+opt-level = 3

@@ -150,142 +150,159 @@ def _resolve_prices_path(script_path: Path) -> Optional[str]:
     return None
 
 
+def vision_ocr_boxes(img: Image.Image) -> list[dict]:
+    """Text lines with their boxes in pixels (top-left origin)."""
+    cg_image = _pil_to_cgimage(img)
+    width, height = img.size
+    handler = Vision.VNImageRequestHandler.alloc().initWithCGImage_options_(cg_image, {})
+    request = Vision.VNRecognizeTextRequest.alloc().init()
+    request.setRecognitionLevel_(0)
+    request.setUsesLanguageCorrection_(False)
+    handler.performRequests_error_([request], None)
+    out = []
+    for observation in request.results() or []:
+        candidates = observation.topCandidates_(1)
+        if not candidates:
+            continue
+        bb = observation.boundingBox()
+        x0 = bb.origin.x * width
+        x1 = (bb.origin.x + bb.size.width) * width
+        y0 = (1.0 - (bb.origin.y + bb.size.height)) * height
+        out.append({"text": str(candidates[0].string()).strip(), "cx": (x0 + x1) / 2, "y": y0, "x0": x0, "x1": x1})
+    return out
+
+
+def _match_with_distance(needle: str, prices: list):
+    """Best price entry and how far off it is (0 = exact), or None."""
+    needle_norm = _normalize(needle)
+    if len(needle_norm) < 4:
+        return None
+    best, best_d = None, 10**9
+    for price in prices:
+        name = price["name"]
+        if name.endswith(" Set"):
+            continue
+        d = _levenshtein(name.replace(" ", ""), needle_norm)
+        if d < best_d:
+            best, best_d = price, d
+    if best is None:
+        return None
+    stripped = best["name"].replace(" ", "")
+    if best_d > len(stripped) // 3:
+        return None
+    return best["name"], float(best.get("custom_avg", 0)), best_d / max(1, len(stripped))
+
+
+def _split_merged(text: str, prices: list) -> Optional[list]:
+    """'A Prime Blueprint B Prime Blade' -> ['A Prime Blueprint', 'B Prime Blade']
+    when both halves are real item names (up to 3 names in one line)."""
+    words = text.split()
+    best = None
+    for i in range(1, len(words)):
+        left, right = " ".join(words[:i]), " ".join(words[i:])
+        ml = _match_with_distance(left, prices) if "forma" not in left.lower() else ("Forma Blueprint", 0.0, 0)
+        if not ml:
+            continue
+        mr = _match_with_distance(right, prices) if "forma" not in right.lower() else ("Forma Blueprint", 0.0, 0)
+        if mr:
+            cand = ([left, right], ml[2] + mr[2])
+        else:
+            rest = _split_merged(right, prices) if len(words) - i >= 4 else None
+            if not rest:
+                continue
+            cand = ([left] + rest, ml[2] + 1)
+        if best is None or cand[1] < best[1]:
+            best = cand
+    return best[0] if best else None
+
+
 def process_image(image_path: str, prices: list) -> Optional[dict]:
     """
-    Process a reward screen image against the prices list.
-    Returns a payload dict {"timestamp": ..., "items": [...]} or None if no items found.
-    All debug output goes to stderr so stdout stays clean for daemon IPC.
+    Read the reward names. OCR the whole strip once, group the text lines into
+    cards by their horizontal position (names are centred under each card, long
+    names wrap onto a second line), then match each card's text.
+
+    The old approach cut the strip into 4 equal slices; when the slices didn't
+    line up with the cards, names got cut in half ("ne Stock", "Gyre Pri").
     """
     image = Image.open(image_path)
     width, height = image.size
     print(f"[ocr] {image_path} {width}x{height}", file=sys.stderr)
 
-    array = np.array(image.convert("RGB"))
-    gold_mask = (
-        (array[:, :, 0] > 150)
-        & (array[:, :, 1] > 130)
-        & (array[:, :, 0] > array[:, :, 2] + 40)
-    )
-    col_gold = gold_mask.sum(axis=0).astype(float)
-
-    kernel = np.ones(50) / 50
-    smooth = np.convolve(col_gold, kernel, mode="same")
-
-    content_threshold = smooth.max() * 0.05
-    content_cols = np.where(smooth > content_threshold)[0]
-
-    if len(content_cols) >= 2:
-        start = int(content_cols[0])
-        end = int(content_cols[-1])
-        region = smooth[start:end]
-
-        # Detecta picos (centros dos cards) e divide nos midpoints entre eles
-        peak_threshold = region.max() * 0.30
-        above = region > peak_threshold
-        raw_peaks = []
-        in_peak = False
-        peak_start = 0
-        for i, val in enumerate(above):
-            if val and not in_peak:
-                in_peak = True
-                peak_start = i
-            elif not val and in_peak:
-                in_peak = False
-                raw_peaks.append(start + (peak_start + i) // 2)
-        if in_peak:
-            raw_peaks.append(start + (peak_start + len(above)) // 2)
-
-        print(f"[ocr] {len(raw_peaks)} picos brutos: {raw_peaks}", file=sys.stderr)
-
-        # Mescla picos vizinhos muito proximos (< 100px) = ruido dentro do mesmo card.
-        merge_gap = 100
-        merged: list[int] = []
-        for p in raw_peaks:
-            if merged and (p - merged[-1]) <= merge_gap:
-                merged[-1] = (merged[-1] + p) // 2
-            else:
-                merged.append(p)
-
-        # Fissuras sao quase sempre 4 players. Heuristicas baseadas em gaps de gold
-        # se mostraram fragies (4-card real com razao 0.56-0.58 indistinguivel de
-        # 3-card real com razao 0.59) e posicionais tambem falham quando 2 cards
-        # adjacentes tem densidades de gold muito diferentes (Bronco Receiver/Barrel
-        # sao quase brancos, Forma e Voruna helmet sao fortemente dourados —
-        # detecao de fronteira pula para o meio do grid).
-        # Forca sempre split em 4 partes iguais. Quando ha menos de 4 cards, a OCR
-        # de slots vazios retorna no match e e descartada.
-        n_items = 4
-        print(
-            f"[ocr] n_items=4 (forcado; merged_peaks={len(merged)})",
-            file=sys.stderr,
-        )
-
-        if not (2 <= n_items <= 4):
-            n_items = 4
-        # Cards da reward screen sempre vêm em grid uniformemente espaçado.
-        # Dividir [start, end] em N partes iguais é mais robusto que midpoint
-        # entre centróides — esse último desalinha quando a densidade de ouro
-        # varia entre cards (helmets grandes, nomes longos).
-        part_w = (end - start) / n_items
-        parts_bounds = [
-            (int(start + i * part_w), int(start + (i + 1) * part_w) if i < n_items - 1 else end)
-            for i in range(n_items)
-        ]
-    else:
-        parts_bounds = [
-            (index * (width // 4), (index + 1) * (width // 4) if index < 3 else width)
-            for index in range(4)
-        ]
-        print("[ocr] fallback: 4 splits iguais", file=sys.stderr)
-
-    best_value = -1.0
-    best_index = -1
-    results = []
-
-    for index, (left, right) in enumerate(parts_bounds):
-        part = image.crop((left, 0, right, height))
-        texts = vision_ocr(part)
-        combined = " ".join(texts).strip()
-
-        if combined and "Forma" in combined:
-            match = None
-        else:
-            match = find_item(combined, prices) if combined else None
-            if match and "Forma" in match[0]:
-                match = None
-
-        platinum = match[1] if match else 0.0
-        results.append((combined, match, platinum))
-        if platinum > best_value:
-            best_value = platinum
-            best_index = index
-
-    output_items = []
-    for index, (text, match, platinum) in enumerate(results):
-        is_best = index == best_index and best_value > 0
-        if match:
-            name, value = match
-            output_items.append({"name": name, "plat": value, "best": is_best})
-            marker = "  <----" if is_best else ""
-            print(f'[ocr] Part {index + 1}: "{text}" -> {name}: {value:.1f}p{marker}', file=sys.stderr)
-        elif text:
-            output_items.append({"name": text, "plat": 0.0, "best": False})
-            print(f'[ocr] Part {index + 1}: "{text}" -> no match (0p)', file=sys.stderr)
-
-    if not output_items:
+    lines = [
+        b for b in vision_ocr_boxes(image)
+        if len(_normalize(b["text"])) >= 3 and "owned" not in b["text"].lower()
+    ]
+    print(f"[ocr] lines: {[(round(b['cx']), b['text']) for b in lines]}", file=sys.stderr)
+    if not lines:
         return None
 
-    return {
-        "timestamp": dt.datetime.now().isoformat(),
-        "items": [
-            {
-                "name": item["name"],
-                "platinum": float(item["plat"]),
-                "is_best": item["best"],
-            }
-            for item in output_items
-        ],
-    }
+    # The strip is 4 card widths wide. Two neighbouring names on the same
+    # baseline can come back as ONE line ("Perigale Prime Blueprint Dual Zoren
+    # Prime Blade"); split those back into one line per card.
+    pitch = width / 4.0
+    split_lines = []
+    for b in lines:
+        bw = b.get("x1", b["cx"]) - b.get("x0", b["cx"])
+        parts = _split_merged(b["text"], prices) if bw > pitch * 0.95 else None
+        if not parts:
+            split_lines.append(b)
+            continue
+        total = sum(len(t) for t in parts) + len(parts) - 1
+        pos = 0
+        for t in parts:
+            frac_mid = (pos + len(t) / 2.0) / max(1, total)
+            nb = dict(b)
+            nb["text"] = t
+            nb["cx"] = b["x0"] + bw * frac_mid
+            split_lines.append(nb)
+            pos += len(t) + 1
+        print(f"[ocr] split merged line {b['text']!r} -> {parts}", file=sys.stderr)
+    lines = split_lines
+
+    # Group by centre x. Cards are ~25% of the strip apart; lines of one card
+    # are centred on the same x.
+    gap = max(40.0, width * 0.08)
+    lines.sort(key=lambda b: b["cx"])
+    clusters: list[list[dict]] = []
+    for b in lines:
+        if clusters and b["cx"] - clusters[-1][-1]["cx"] <= gap:
+            clusters[-1].append(b)
+        else:
+            clusters.append([b])
+
+    results = []
+    for cluster in clusters:
+        cluster.sort(key=lambda b: b["y"])
+        texts = [b["text"] for b in cluster]
+        tries = [" ".join(texts)] + texts + [f"{a} {b}" for a, b in zip(texts, texts[1:])]
+        best = None
+        for t in tries:
+            if "forma" in t.lower():
+                best = ("Forma Blueprint", 0.0, 0.0)
+                break
+            m = _match_with_distance(t, prices)
+            if m and (best is None or m[2] < best[2]):
+                best = m
+        combined = " ".join(texts)
+        if best:
+            results.append((combined, best[0], best[1]))
+            print(f'[ocr] card "{combined}" -> {best[0]} ({best[1]:.1f}p)', file=sys.stderr)
+        elif len(_normalize(combined)) >= 6:
+            results.append((combined, None, 0.0))
+            print(f'[ocr] card "{combined}" -> no match', file=sys.stderr)
+
+    if not results:
+        return None
+    best_value = max((r[2] for r in results), default=0.0)
+    items = []
+    for text, name, plat in results[:4]:
+        items.append({
+            "name": name or text,
+            "platinum": float(plat),
+            "is_best": best_value > 0 and plat == best_value,
+        })
+    return {"timestamp": dt.datetime.now().isoformat(), "items": items}
 
 
 def main():

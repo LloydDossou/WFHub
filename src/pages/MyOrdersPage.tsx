@@ -1,5 +1,6 @@
 import {useEffect, useState} from "react";
 import {useNavigate} from "react-router-dom";
+import MarketStatus from "../components/MarketStatus";
 import {invoke} from "@tauri-apps/api/core";
 import {ArrowLeft, CheckCircle, Eye, EyeOff, Pencil, RefreshCw, ShoppingCart, Trash2, X} from "lucide-react";
 
@@ -28,13 +29,6 @@ interface EditState {
     rank: number | null;
 }
 
-type WfmStatus = "online" | "ingame" | "invisible";
-
-const STATUS_OPTIONS: { value: WfmStatus; label: string }[] = [
-    {value: "online", label: "Online"},
-    {value: "ingame", label: "In Game"},
-    {value: "invisible", label: "Offline"},
-];
 
 export default function MyOrdersPage() {
     const navigate = useNavigate();
@@ -42,9 +36,6 @@ export default function MyOrdersPage() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [isLoggedIn, setIsLoggedIn] = useState(false);
-    const [activeStatus, setActiveStatus] = useState<WfmStatus>("ingame");
-    const [onlineStatus, setOnlineStatus] = useState<"idle" | "setting" | "ok" | "error">("idle");
-    const [onlineError, setOnlineError] = useState<string | null>(null);
 
     const [editingId, setEditingId] = useState<string | null>(null);
     const [editState, setEditState] = useState<EditState | null>(null);
@@ -59,18 +50,6 @@ export default function MyOrdersPage() {
     const [deletingId, setDeletingId] = useState<string | null>(null);
     const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
-    async function setStatus(status: WfmStatus) {
-        setOnlineStatus("setting");
-        setOnlineError(null);
-        try {
-            await invoke("wfmarket_set_status", {status});
-            setActiveStatus(status);
-            setOnlineStatus("ok");
-        } catch (e) {
-            setOnlineStatus("error");
-            setOnlineError(String(e));
-        }
-    }
 
     useEffect(() => {
         invoke<string>("wfmarket_read_auth")
@@ -79,7 +58,6 @@ export default function MyOrdersPage() {
                 if (parsed.jwt) {
                     setIsLoggedIn(true);
                     fetchOrders();
-                    setStatus("ingame");
                 }
             })
             .catch(() => {});
@@ -201,31 +179,8 @@ export default function MyOrdersPage() {
                 </div>
                 {isLoggedIn && (
                     <div className="flex items-center gap-2">
-                        <div
-                            title={onlineError ?? "Set your warframe.market status"}
-                            className="flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-900 p-1"
-                        >
-                            {STATUS_OPTIONS.map((opt) => {
-                                const isActive = activeStatus === opt.value;
-                                const accent =
-                                    opt.value === "online"
-                                        ? "bg-emerald-950/60 text-emerald-400 border-emerald-500/30"
-                                        : opt.value === "ingame"
-                                        ? "bg-amber-950/60 text-amber-400 border-amber-500/30"
-                                        : "bg-slate-800 text-slate-400 border-slate-700";
-                                return (
-                                    <button
-                                        key={opt.value}
-                                        onClick={() => setStatus(opt.value)}
-                                        disabled={onlineStatus === "setting"}
-                                        className={`rounded-md border px-2.5 py-1.5 text-xs font-semibold transition-colors disabled:opacity-50 ${
-                                            isActive ? accent : "border-transparent text-slate-500 hover:text-slate-300"
-                                        }`}
-                                    >
-                                        {onlineStatus === "setting" && isActive ? "..." : opt.label}
-                                    </button>
-                                );
-                            })}
+                        <div className="w-52">
+                            <MarketStatus dropUp={false} />
                         </div>
                         <button
                             onClick={fetchOrders}

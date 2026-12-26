@@ -1,6 +1,32 @@
-# WFHub
+# WFHub (Mac / CrossOver fork)
 
 macOS desktop app with utilities for Warframe. Combines a React frontend with a Tauri/Rust backend to capture the game window, read `EE.log`, run OCR via Apple Vision, and display real-time game data.
+
+
+> **Fork note:** this is a fork of [AdrianBerrs/WFHub](https://github.com/AdrianBerrs/WFHub) (MIT), tuned for playing Warframe on Apple Silicon Macs through **CrossOver**. Contributions from other Mac players are welcome.
+
+## What this fork adds
+
+- **Relic reward overlay that keeps up:** reward detection runs on its own thread and polls the reward screen, so the overlay shows reliably even when `EE.log` is written late. It auto-hides and stays above full-screen games.
+- **Auto-tracks your relic pick:** detects which reward card you selected (corner/frame detection) and adds that prime part to your inventory. No "which one did you take" prompt.
+- **Trades sync to warframe.market:** after a trade, the matching listings (or the whole set listing) are closed on warframe.market automatically.
+- **Foundry builds deduct parts:** confirmed builds subtract the components from your inventory.
+- **Accurate inventory scans:** card-based parsing of the prime parts screen with count-badge reading (OCR + template match), plus arcane screen auto-detection with **rank** counts.
+- **Better prices:** sell prices use in-game sellers, filter bait listings, refresh concurrently with priority for items you own, and pause during relic screens.
+- **Cybertruck-style UI** (brushed steel, sharp chamfered corners, Rajdhani font). Rivens and Builds pages are hidden from the sidebar (code still present).
+- **Fast launcher:** `./wfhub.sh` runs an optimized prebuilt copy and rebuilds automatically when the code changes.
+
+### Quick start (Mac + CrossOver)
+
+```bash
+./update.sh          # download game data
+./wfhub.sh           # build (first time takes a few minutes) and run
+```
+
+Point WFHub at your CrossOver `EE.log` in Settings, usually:
+`~/Library/Application Support/CrossOver/Bottles/<bottle>/drive_c/users/crossover/AppData/Local/Warframe/EE.log`
+
+Tested on a MacBook Air M2 at 1080p-class resolutions. Overlay/scan geometry scales with resolution but other aspect ratios are less tested, so issues and PRs are welcome.
 
 ## Features
 

@@ -1,3 +1,4 @@
+import HotkeySettings from "../components/HotkeySettings";
 import {useEffect, useRef, useState} from "react";
 import {invoke} from "@tauri-apps/api/core";
 import {listen} from "@tauri-apps/api/event";
@@ -216,6 +217,11 @@ export default function SettingsPage() {
                     </p>
                 </div>
             </div>
+
+            {/* ── Hotkeys ──────────────────────────────────────────────── */}
+            <section className="space-y-3">
+                <HotkeySettings />
+            </section>
 
             {/* ── Integrations ─────────────────────────────────────────── */}
             <section className="space-y-3">
